@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>★ UjalaOS ★ Interactive Creative Space &amp; Y2K Pakistani Art Desktop</title>
+		<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234a0a14'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='40'%3E%F0%9F%A6%9A%3C/text%3E%3C/svg%3E" />
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<div id="wapdaOverlay"></div>
+		<div id="wapdaBanner" class="wapda-banner">⚡ WAPDA LOAD-SHEDDING IN PROGRESS!! Bijli chali gayi... click ⚡ in the taskbar to bring it back ⚡</div>
+
+		<canvas id="fxCanvas"></canvas>
+
+				<!-- HIGH SCHOOL ART FULL-SIZE LIGHTBOX (NO IMAGE NAMES SHOWN) -->
+		<div id="artLightbox" onclick="if(event.target===this) closeArtLightbox()">
+			<div class="lightbox-win">
+				<div class="title-bar" style="background:linear-gradient(90deg, #6b1108, #b87300, #8a0f2b); color:#ffffcc; cursor:default;">
+					<div class="title-bar-text" id="lightboxTitle">🖼️ High School Art — Full View</div>
+					<div class="title-bar-controls">
+						<button title="Close" onclick="closeArtLightbox()">✖</button>
+					</div>
+				</div>
+				<div style="padding:10px; background:#1a060c; display:flex; align-items:center; justify-content:center;">
+					<img id="lightboxImg" src="" alt="High School Artwork" style="max-width:82vw; max-height:70vh; display:block; border:3px ridge #ffdd00;" />
+					<video id="lightboxVideo" controls="" playsinline="" loop="" style="display:none; max-width:82vw; max-height:70vh; border:3px ridge #ffdd00; background:#000;"></video>
+				</div>
+				<div style="padding:6px 10px; background:#c0c0c0; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+					<button class="win-btn" onclick="navLightbox(-1)">◄ Prev</button>
+					<span id="lightboxCounter" style="font-weight:bold; font-size:11px;">1 / 5</span>
+					<div style="display:flex; gap:5px;">
+						<button class="win-btn" onclick="navLightbox(1)">Next ►</button>
+						<button class="win-btn" onclick="closeArtLightbox()">Close</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- =========================================================================
+     MAIN OS SHELL
+     ========================================================================= -->
+		<div class="os-shell">
+
+			<!-- TOP DOUBLE SCROLLING MARQUEES + CHAMAKPATTI & MEHNDI LACE -->
+			<div class="top-marquee">
+				<div class="marquee-track left" id="primaryMarquee"
+				  data-pa="★彡 WELCOME TO UJALA-OS 彡★ BE PART OF THE ART!! ✦ STUDIO GALLERY  × MS PAINT 98 × COLLABORATIVE POETRY × MEHNDI DESIGN × TRUCK ART RACER × DHOL BEATS ✦ PAINT, WRITE A LINE, PLAY AROUND &amp; MAKE SOMETHING MESSY AND BEAUTIFUL!! ✦ ★彡 WELCOME TO UJALA-OS 彡★ BE PART OF THE ART!!!! ✦ STUDIO GALLERY × MS PAINT 98 × COLLABORATIVE POETRY × MEHNDI DESIGN × TRUCK ART RACER × DHOL BEATS ✦ PAINT, WRITE A LINE, PLAY AROUND &amp; MAKE SOMETHING MESSY AND BEAUTIFUL!! ✦"
+				  data-en="★彡 WELCOME TO UJALA-OS 彡★ BE PART OF THE ART!!! ✦ STUDIO GALLERY × MS PAINT 98 × COLLABORATIVE POETRY × HENNA DESIGN × TRUCK ART RACER × DRUM BEATS ✦ PAINT, WRITE A LINE, PLAY AROUND &amp; MAKE SOMETHING MESSY AND BEAUTIFUL!! ✦ ★彡 WELCOME TO UJALA-OS 彡★ BE PART OF THE ART!!✦ STUDIO GALLERY × × MS PAINT 98 × COLLABORATIVE POETRY × HENNA DESIGN × TRUCK ART RACER × DRUM BEATS ✦ PAINT, WRITE A LINE, PLAY AROUND &amp; MAKE SOMETHING MESSY AND BEAUTIFUL!! ✦">
+					 彡★WELCOME TO UJALA-OS 彡★ BE PART OF THE ART!!! ✦ STUDIO GALLERY  × MS PAINT 98 × COLLABORATIVE POETRY × MEHNDI DESIGN × TRUCK ART RACER × DHOL BEATS ✦ PAINT, WRITE A LINE, PLAY AROUND &amp; MAKE SOMETHING MESSY AND BEAUTIFUL!!✦
+					★彡 WELCOME TO UJALA-OS 彡★ BE PART OF THE ART!! ✦ STUDIO GALLERY × MS PAINT 98 × COLLABORATIVE POETRY × MEHNDI DESIGN × TRUCK ART RACER × DHOL BEATS ✦ PAINT, WRITE A LINE, PLAY AROUND &amp; MAKE SOMETHING MESSY AND BEAUTIFUL!!✦
+				</div>
+			</div>
+			<div class="top-marquee urdu">
+				<div class="marquee-track right" id="urduMarquee"
+				  data-pa="✨ خوش آمدید — اُجالا مظہر کا تخلیقی آرٹ اسپیس ✨ دیکھ مگر پیار سے ✿ آرٹ، مہندی، شاعری، رنگ اور تخلیق ✿ آؤ مل کر کچھ نیا بنائیں ✿ ہسدے وسدے رہو ✿ لاہور لاہور اے! ✿ Digital Art Final ✿ ✨ خوش آمدید — اُجالا مظہر کا تخلیقی آرٹ اسپیس ✨ دیکھ مگر پیار سے ✿ آرٹ، مہندی، شاعری، رنگ اور تخلیق ✿ آؤ مل کر کچھ نیا بنائیں ✿ ہسدے وسدے رہو ✿ لاہور لاہور اے! ✿ Digital Art Final ✿"
+				  data-en="✨ WELCOME ✿ THIS IS ACREATIVE ART SPACE ✨ LOOK, WITH LOVE ✿ ART, HENNA, POETRY, COLOR &amp; CREATION ✿ COME CREATE SOMETHING TOGETHER ✿ &amp; RADIANT ✿ ✿ Digital Art Final ✿ ✨  WELCOME ✿ THIS IS ACREATIVE ART SPACE ✨ LOOK, WITH LOVE ✿ ART, HENNA, POETRY, COLOR &amp; CREATION ✿ COME CREATE SOMETHING TOGETHER ✿ &amp; RADIANT ✿ ✿ Digital Art Final ✿ HAPPY &amp; RADIANT ✿ LAHORE IS UNMATCHED! ✿ Digital Art Final ✿">
+					✨ خوش آمدید — اُجالا مظہر کا تخلیقی آرٹ اسپیس ✨ دیکھ مگر پیار سے ✿ آرٹ، مہندی، شاعری، رنگ اور تخلیق ✿ آؤ مل کر کچھ نیا بنائیں ✿ ہسدے وسدے رہو ✿ لاہور لاہور اے! ✿ Digital Art Final ✿
+					✨ خوش آمدید — اُجالا مظہر کا تخلیقی آرٹ اسپیس ✨ دیکھ مگر پیار سے ✿ آرٹ، مہندی، شاعری، رنگ اور تخلیق ✿ آؤ مل کر کچھ نیا بنائیں ✿ ہسدے وسدے رہو ✿ لاہور لاہور اے! ✿ Digital Art Final ✿
+				</div>
+			</div>
+			<div class="chamakpatti-strip"></div>
+			<div class="mehndi-lace-strip"></div>
+
+			<!-- =======================================================================
+       DESKTOP WORKSPACE
+       ======================================================================= -->
+			<div id="desktopViewport" onclick="closeStartMenu()">
+
+				<!-- Floating Top-Right Portal Control Badge -->
+				<div class="desktop-watermark">
+					<div class="watermark-title">★ UJALA-OS 2002 ★</div>
+					<div style="font-size:10.5px; color:#00f5d4; margin-bottom:4px;">
+						<span data-pa="Interactive Art × Collaborative Poetry × Mehndi × Y2K Play" data-en="Interactive Art × Collaborative Poetry × Henna × Y2K Play">Interactive Art × Collaborative Poetry × Mehndi × Y2K Play</span> • Visitor #<b id="hitCount">420,786</b>
+					</div>
+					<div style="display:flex; flex-wrap:wrap; gap:4px; justify-content:flex-end;">
+						<button class="win-btn win-btn-green" id="translateToggleBtn" onclick="event.stopPropagation(); toggleEnglishMode()" title="Translate the entire website between Punjabi/Urdu and English!">🌐 English</button>
+						<button class="win-btn win-btn-hot" id="soundQuickBtn" onclick="event.stopPropagation(); toggleBhangraBeat()">🔊 Dhol Beat</button>
+						<button class="win-btn win-btn-dhamaal" id="dhamaalBtn" onclick="event.stopPropagation(); toggleDhamaal()">🔥 Dhamaal!</button>
+						<button class="win-btn" onclick="event.stopPropagation(); toggleWallpaper()">🖼️ Wallpaper</button>
+						<button class="win-btn" onclick="event.stopPropagation(); openAllChaos()">🪟 MAX CHAOS!</button>
+					</div>
+				</div>
+
+				<!-- DESKTOP SHORTCUT ICONS -->
+				<div class="desktop-icons">
+					<div class="desk-icon hot" onclick="openWin('win-about')">
+						<div class="desk-icon-glyph">📝</div>
+						<span>About_Me.txt</span>
+					</div>
+					<div class="desk-icon hot" onclick="openWin('win-creative')">
+						<div class="desk-icon-glyph">🎨</div>
+						<span>Creative_Works.exe</span>
+					</div>
+					<div class="desk-icon hot" onclick="openHighSchoolArt()">
+						<div class="desk-icon-glyph">🖼️</div>
+						<span>High_School_Art</span>
+					</div>
+					<div class="desk-icon hot" onclick="openWin('win-paint')">
+						<div class="desk-icon-glyph">🖌️</div>
+						<span>MS_Paint.exe</span>
+					</div>
+					<div class="desk-icon" onclick="openWin('win-terminal')">
+						<div class="desk-icon-glyph">💻</div>
+						<span>Terminal.exe</span>
+					</div>
+					<div class="desk-icon hot" onclick="openWin('win-mehndi')">
+						<div class="desk-icon-glyph">🪷</div>
+						<span data-pa="Mehndi_Studio.exe" data-en="Henna_Studio.exe">Mehndi_Studio.exe</span>
+					</div>
+					<div class="desk-icon" onclick="openWin('win-winamp')">
+						<div class="desk-icon-glyph">🥁</div>
+						<span data-pa="Winamp_Dhol.exe" data-en="Winamp_Drums.exe">Winamp_Dhol.exe</span>
+					</div>
+					<div class="desk-icon" onclick="openWin('win-truck')">
+						<div class="desk-icon-glyph">🚛</div>
+						<span>Truck_Art.exe</span>
+					</div>
+					<div class="desk-icon" onclick="openWin('win-chat')">
+						<div class="desk-icon-glyph">💬</div>
+						<span>Chat Zone</span>
+					</div>
+					<div class="desk-icon" onclick="openWin('win-nokia')">
+						<div class="desk-icon-glyph">📱</div>
+						<span>Nokia_3330.exe</span>
+					</div>
+					<div class="desk-icon" onclick="openWin('win-guestbook')">
+						<div class="desk-icon-glyph">📖</div>
+						<span>Guestbook.exe</span>
+					</div>
+					<div class="desk-icon hot" onclick="openYourStudioGallery()">
+						<div class="desk-icon-glyph">🫟</div>
+						<span>Your_Artwork</span>
+					</div>
+				</div>
+
+				<!-- ===================================================================
+         WINDOW 1: About_Me.txt - Notepad (UJALA'S BIO)
+         =================================================================== -->
+				<div class="win98-window active" id="win-about" data-title="About_Me.txt" style="width:455px; top:18px; left:262px;">
+					<div class="title-bar">
+						<div class="title-bar-text">📝 About_Me.txt - Notepad</div>
+						<div class="title-bar-controls">
+							<button title="Minimize" onclick="minWin('win-about')">_</button>
+							<button title="Close" onclick="closeWin('win-about')">✖</button>
+						</div>
+					</div>
+					<div class="notepad-menubar">
+						<span>
+							<u>F</u>ile
+						</span>
+						<span>
+							<u>E</u>dit
+						</span>
+						<span>
+							<u>S</u>earch
+						</span>
+						<span style="margin-left:auto; color:#6b1108; font-weight:bold;">
+							Last Modified: <span id="aboutDate">Dec 2026</span>
+						</span>
+					</div>
+					<div class="window-body" style="padding:6px;">
+						<div class="notepad-paper">
+							<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; border-bottom:1px dashed #b87300; padding-bottom:6px; margin-bottom:8px;">
+								<div>
+									<div style="color:#6b1108; font-weight:bold; font-size:13px;">WELCOME 🎆✨🎨</div>
+								</div>
+								<!-- Mini Flower Sketch SVG -->
+								<svg width="46" height="46" viewBox="0 0 50 50" title="Art Space Sketch">
+									<path d="M25 46 Q24 30 25 18" stroke="#2d6a4f" stroke-width="2" fill="none"/>
+									<path d="M25 34 Q14 30 13 22 Q22 24 25 34 Z" fill="#52b788" opacity="0.8"/>
+									<path d="M25 30 Q36 27 37 19 Q28 21 25 30 Z" fill="#40916c" opacity="0.8"/>
+									<circle cx="25" cy="14" r="7" fill="#ff758f" opacity="0.75"/>
+									<circle cx="19" cy="17" r="5.5" fill="#ffb3c1" opacity="0.8"/>
+									<circle cx="31" cy="17" r="5.5" fill="#ff8fa3" opacity="0.8"/>
+									<circle cx="25" cy="16" r="3" fill="#ffdd00"/>
+								</svg>
+							</div>
+
+							<p style="margin:0 0 8px;">
+								Hi, my name is <b>Ujala Mazhar</b>
+							</p>
+							<p style="margin:0 0 8px;">
+								Welcome to our interactive art space! Play around! I wanted it to feel like a 90s/2000s desktop, nostalgic, a little bit messy, and a place to share my mind.
+							</p>
+							<p style="margin:0 0 8px;">
+								This started as two separate projects: a series of 12 still pieces, and a website. The 12 pieces turned out to be too ambitious. As the semester went on and I learned more about collaborative art, I thought, why not combine them? <b>This way, you're not just looking at the art. You're part of it.</b>
+							</p>
+							<div style="margin:8px 0 0; font-size:10.5px; line-height:1.35; color:#cc0066; text-align:center; font-weight:bold;">
+								Interactive Digital Art × Collaborative Space<br/>
+								✍Draw in MS Paint, 🎇Add a Poetry line, 🚛Race, 🎼Play someTunes!!<br/>
+								Just click around, explore, and have fun!<br/>
+								❤️❤️❤️❤️❤️❤️🌈❤️❤️❤️❤️❤️❤️
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- ==================================================P=================
+         WINDOW 2: Creative_Works.exe (TABBED: MY STUDIO | HIGH SCHOOL | CRAFTS | POETRY | YOUR STUDIO)
+         =================================================================== -->
+				<div class="win98-window closed mehndi-chrome" id="win-creative" data-title="Creative_Works.exe" style="width:475px; top:48px; left:495px;">
+					<div class="title-bar">
+						<div class="title-bar-text">🎨 Creative_Works.exe — Studio Gallery</div>
+						<div class="title-bar-controls">
+							<button title="Minimize" onclick="minWin('win-creative')">_</button>
+							<button title="Close" onclick="closeWin('win-creative')">✖</button>
+						</div>
+					</div>
+					<div class="window-body">
+						<menu role="tablist" class="win-tablist" style="flex-wrap:wrap;">
+							<li id="tabBtnStudio" role="tab" aria-selected="true" onclick="openCreativeTab(this, 'tabStudioGallery')">
+								<button type="button">🎨 My Studio</button>
+							</li>
+							<li id="tabBtnHighSchool" role="tab" aria-selected="false" onclick="openCreativeTab(this, 'tabHighSchoolArt')">
+								<button type="button">🖼️ High School</button>
+							</li>
+							<li role="tab" aria-selected="false" onclick="openCreativeTab(this, 'tabCrafts')">
+								<button type="button">🕯️ Crafts</button>
+							</li>
+							<li id="tabBtnPoetry" role="tab" aria-selected="false" onclick="openCreativeTab(this, 'tabPoetry')">
+								<button type="button">🎭 Poetry</button>
+							</li>
+							<li id="tabBtnYourStudio" role="tab" aria-selected="false" onclick="openCreativeTab(this, 'tabYourStudioGallery')">
+								<button type="button">🖌️ Your Gallery</button>
+							</li>
+						</menu>
+
+						<div class="win-tabpanel">
+							<!-- TAB 0: MY STUDIO GALLERY (FEATURED WORKS) -->
+							<div id="tabStudioGallery" class="creative-tab-content">
+								<div class="watercolor-card" style="margin-bottom:0;">
+									<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+										<b style="color:#6b1108; font-size:13px;">🎨 My Studio Gallery — Featured Works</b>
+										<span style="font-size:10px; background:#ffdd00; color:#4a0a14; font-weight:bold; padding:1px 6px; border:1px solid #6b1108;">CLICK TO ENLARGE</span>
+									</div>
+									<div class="studio-art-grid" id="studioArtGrid"></div>
+								</div>
+							</div>
+
+							<!-- TAB 1: HIGH SCHOOL ART -->
+							<div id="tabHighSchoolArt" class="creative-tab-content" style="display:none;">
+								<div class="watercolor-card" style="margin-bottom:0;">
+									<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+										<b style="color:#6b1108; font-size:13px;">🖼️ High School Art</b>
+										<span style="font-size:10px; background:#ffdd00; color:#4a0a14; font-weight:bold; padding:1px 6px; border:1px solid #6b1108;">CLICK TO ENLARGE</span>
+									</div>
+									<div class="hs-art-grid" id="hsArtGrid"></div>
+								</div>
+							</div>
+
+							<!-- TAB 2: CRAFTS -->
+							<div id="tabCrafts" class="creative-tab-content" style="display:none;">
+								<div class="watercolor-card" style="background:linear-gradient(135deg, #fff8e7, #fde8ec); text-align:center; padding:28px 16px; margin-bottom:0;">
+									<div style="font-size:28px; margin-bottom:6px;">📸✨</div>
+									<b style="color:#6b1108; font-size:14px; font-family:Georgia, serif;">Photos coming soon</b>
+								</div>
+							</div>
+
+							<!-- TAB 3: COLLABORATIVE POETRY (LIVE FIREBASE + SHARE LINK) -->
+							<div id="tabPoetry" class="creative-tab-content" style="display:none;">
+								<div class="watercolor-card" style="background:#fffef8; border:2px double #6b1108; margin-bottom:0;">
+									<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+										<b style="font-family:Georgia, serif; font-size:13.5px; color:#6b1108;" data-pa="✒️ Collaborative Mushaira (Poetry)" data-en="✒️ Collaborative Poetry">✒️ Collaborative Mushaira (Poetry)</b>
+										<div style="display:flex; gap:4px; align-items:center;">
+											<span id="poemSyncBadge" style="font-size:9.5px; background:#e8f5e9; color:#006600; font-weight:bold; padding:1px 5px; border:1px solid #006600;">🟢 LIVE SYNC</span>
+											<span id="poemCountBadge" style="font-size:10px; background:#ffdd00; color:#4a0a14; font-weight:bold; padding:1px 6px; border:1px solid #6b1108;">0 LINES</span>
+										</div>
+									</div>
+									<div id="poemTurnHint" style="font-size:11px; color:#5c0a1e; margin-top:4px;">
+										Add a line below — everyone with this link sees your poem live in real time!
+									</div>
+
+									<div class="poem-scroll" id="collabPoemLines"></div>
+
+									<div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:7px;">
+										<input id="poemLineInput" class="retro-input" placeholder="Type the next line of the poem..." maxlength="140" style="flex:1; min-width:170px;" onkeydown="if(event.key==='Enter') addPoemLine()" />
+										<input id="poemAuthorInput" class="retro-input" placeholder="Your name (opt.)" maxlength="24" style="width:105px;" onkeydown="if(event.key==='Enter') addPoemLine()" />
+										<button class="win-btn win-btn-green" onclick="addPoemLine()">✨ Add Line</button>
+									</div>
+
+									<div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; align-items:center;">
+										<button class="win-btn win-btn-hot" onclick="sharePoemLink()">🔗 Copy Link for Next Poet</button>
+										<button class="win-btn" onclick="copyFullPoem()">📋 Copy Poem</button>
+										<button class="win-btn" id="poemUndoBtn" onclick="undoMyPoemLine()" style="display:none;">↩️ Undo</button>
+									</div>
+									<div id="poemStatus" style="font-size:10.5px; color:#006600; font-weight:bold; margin-top:4px; min-height:13px;"></div>
+								</div>
+							</div>
+
+							<!-- TAB 4: YOUR STUDIO GALLERY (VISITOR MS PAINT ARTWORK — LIVE FIREBASE) -->
+							<div id="tabYourStudioGallery" class="creative-tab-content" style="display:none;">
+								<div class="watercolor-card" style="background:linear-gradient(135deg, #fff8e7, #fde8ec); margin-bottom:0;">
+									<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+										<b style="color:#6b1108; font-size:13px;">🖌️🖍 Your Studio Gallery — Visitor MS Paint Art</b>
+										<div style="display:flex; gap:4px; align-items:center;">
+											<span id="yourGallerySyncBadge" style="font-size:9.5px; background:#e8f5e9; color:#006600; font-weight:bold; padding:1px 5px; border:1px solid #006600;">🟢 LIVE</span>
+											<button class="win-btn win-btn-green" onclick="openWin('win-paint')" style="padding:2px 7px; font-size:10.5px;">🖌️ Draw Yours!</button>
+										</div>
+									</div>
+									<div style="font-size:11px; color:#5c0a1e; margin-bottom:6px;">
+										A collaborative wall for everyone's artwork from <b>MS Paint 98</b>! Paint something &amp; hit <b>Pin to Gallery</b> to display it here for all visitors.
+									</div>
+									<div class="studio-art-grid" id="yourArtGrid" style="max-height:290px; overflow-y:auto; padding-right:2px;"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- ===================================================================
+         WINDOW 4: Mehndi_Studio.exe (Mehndi STUDIO)
+         =================================================================== -->
+				<div class="win98-window closed mehndi-chrome" id="win-mehndi" data-title="Mehndi_Studio.exe" style="width:450px; top:270px; left:545px;">
+					<div class="title-bar">
+						<div class="title-bar-text" data-pa="🪷🪔 Lahore Bridal &amp; Mehndi Studio 2000" data-en="🪷 Lahore Bridal &amp; Festive Henna Studio 2002">🪷 Lahore Bridal &amp; Mehndi Studio 2000</div>
+						<div class="title-bar-controls">
+							<button title="Minimize" onclick="minWin('win-mehndi')">_</button>
+							<button title="Close" onclick="closeWin('win-mehndi')">✖</button>
+						</div>
+					</div>
+					<div class="window-body" style="padding:6px;">
+						<div class="mehndi-stage">
+							<div style="background:radial-gradient(circle, #70192b, #2a0410); border:2px double #ffdd00; border-radius:6px; padding:3px; cursor:crosshair;" title="Click hand to stamp henna flowers!">
+								<svg id="mehndiHandSvg" viewBox="0 0 260 320" width="185" height="228" onclick="stampMehndi(event)" style="display:block;">
+									<defs>
+										<linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+											<stop offset="0%" stop-color="#f2c49b"/>
+											<stop offset="55%" stop-color="#df9e6e"/>
+											<stop offset="100%" stop-color="#c6804f"/>
+										</linearGradient>
+										<linearGradient id="bangleGold" x1="0" y1="0" x2="1" y2="0">
+											<stop offset="0%" stop-color="#b87300"/>
+											<stop offset="50%" stop-color="#ffee77"/>
+											<stop offset="100%" stop-color="#b87300"/>
+										</linearGradient>
+									</defs>
+									<path d="M16 312 L16 95 Q130 6 244 95 L244 312 Z" fill="none" stroke="#ffdd00" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 3"/>
+									<path d="M92 316 L92 246 C74 234 58 214 52 192 C46 172 34 152 28 136 C23 124 35 114 45 123 C55 133 65 152 73 163 C71 132 69 86 71 62 C72 48 89 48 91 63 L97 124 C99 88 102 44 106 28 C109 14 127 15 128 30 L129 120 C135 84 143 44 148 33 C153 20 170 25 168 41 L158 128 C169 98 181 71 189 62 C198 52 212 62 204 78 C194 98 183 132 178 158 C175 182 171 218 164 246 L164 316 Z" fill="url(#skinGrad)" stroke="#7a3b1a" stroke-width="2.2"/>
+									<g>
+										<rect x="88" y="252" width="80" height="7" rx="3" fill="url(#bangleGold)" stroke="#663300" stroke-width="1"/>
+										<rect x="88" y="261" width="80" height="7" rx="3" fill="#cc0033" stroke="#ffdd00" stroke-width="1"/>
+										<rect x="88" y="270" width="80" height="6" rx="3" fill="#008844" stroke="#ffdd00" stroke-width="1"/>
+										<rect x="88" y="278" width="80" height="7" rx="3" fill="url(#bangleGold)" stroke="#663300" stroke-width="1"/>
+									</g>
+									<g id="mehndiInkGroup" stroke="#6b1108" style="color:#6b1108;" fill="none" stroke-linecap="round" stroke-linejoin="round">
+										<path d="M71 66 C72 48 89 48 91 66 Q81 74 71 66 Z" fill="currentColor" stroke="none" opacity="0.88"/>
+										<path d="M105 33 C108 15 127 16 128 34 Q116 42 105 33 Z" fill="currentColor" stroke="none" opacity="0.88"/>
+										<path d="M146 39 C152 21 169 26 167 44 Q156 50 146 39 Z" fill="currentColor" stroke="none" opacity="0.88"/>
+										<path d="M187 67 C196 53 211 63 203 79 Q193 80 187 67 Z" fill="currentColor" stroke="none" opacity="0.88"/>
+										<path d="M29 138 C24 125 36 115 46 125 Q42 137 29 138 Z" fill="currentColor" stroke="none" opacity="0.88"/>
+										<g stroke-width="1.6">
+											<path d="M73 78 Q82 73 91 79 M74 89 Q83 84 92 90 M82 76 L84 116"/>
+											<path d="M106 46 Q117 40 128 47 M105 59 Q117 53 128 60 M105 74 Q117 68 128 75 M116 45 L116 118"/>
+											<path d="M145 53 Q156 48 166 56 M142 68 Q154 63 164 71 M154 52 L147 120"/>
+											<path d="M183 82 Q192 80 199 88 M178 97 Q187 95 194 103"/>
+										</g>
+										<path d="M92 246 Q104 235 116 246 Q128 235 140 246 Q152 235 164 246" stroke-width="2"/>
+										<g id="mehndiStyleBridal">
+											<circle cx="124" cy="176" r="27" stroke-width="2"/>
+											<circle cx="124" cy="176" r="19" stroke-width="1.3" stroke-dasharray="3 2"/>
+											<circle cx="124" cy="176" r="10" stroke-width="1.8"/>
+											<circle cx="124" cy="176" r="4.5" fill="currentColor" stroke="none"/>
+											<path d="M124 140 Q132 150 124 156 Q116 150 124 140 Z M124 212 Q132 202 124 196 Q116 202 124 212 Z M88 176 Q98 168 104 176 Q98 184 88 176 Z M160 176 Q150 168 144 176 Q150 184 160 176 Z" stroke-width="1.7"/>
+											<path d="M114 138 C110 120 132 114 136 128 C139 138 122 144 114 138 Z" stroke-width="1.9"/>
+										</g>
+										<g id="mehndiStyleEid" style="display:none;">
+											<path d="M134 150 A26 26 0 1 0 134 202 A19 19 0 1 1 134 150 Z" fill="currentColor" stroke="none" opacity="0.9"/>
+											<polygon points="140,165 143,173 152,173 145,178 148,187 140,181 132,187 135,178 128,173 137,173" fill="currentColor" stroke="none"/>
+											<circle cx="124" cy="176" r="34" stroke-width="1.5" stroke-dasharray="4 3"/>
+										</g>
+										<g id="mehndiStylePeacock" style="display:none;">
+											<path d="M114 204 C96 196 96 170 112 158 C122 150 118 138 110 138" stroke-width="2.5"/>
+											<circle cx="110" cy="138" r="5" fill="currentColor" stroke="none"/>
+											<path d="M108 133 L103 125 M111 133 L111 124 M114 134 L118 126" stroke-width="1.4"/>
+											<path d="M114 204 C138 214 162 194 156 168 C150 144 128 148 116 164" stroke-width="2.2"/>
+											<path d="M138 150 L156 126 M146 156 L168 138 M152 166 L172 156 M128 148 L138 120" stroke-width="1.5"/>
+											<circle cx="156" cy="126" r="4" stroke-width="1.5"/>
+											<circle cx="168" cy="138" r="4" stroke-width="1.5"/>
+											<circle cx="172" cy="156" r="4" stroke-width="1.5"/>
+											<circle cx="138" cy="120" r="4" stroke-width="1.5"/>
+										</g>
+										<g id="mehndiStyleJaali" style="display:none;">
+											<path d="M88 152 L156 206 M96 142 L164 196 M88 206 L156 152 M96 216 L164 162" stroke-width="1.3"/>
+											<path d="M96 168 C84 142 118 128 124 152 C128 168 106 184 96 168 Z" stroke-width="2.2"/>
+											<path d="M152 184 C164 210 130 224 124 200 C120 184 142 168 152 184 Z" stroke-width="2.2"/>
+										</g>
+										<g id="mehndiUserStamps"></g>
+									</g>
+									<g id="mehndiSparkles">
+										<circle class="blink" cx="124" cy="176" r="3" fill="#ffdd00" stroke="#fff" stroke-width="0.8"/>
+										<circle class="blink" cx="116" cy="39" r="2" fill="#ff0099"/>
+										<circle class="blink" cx="156" cy="45" r="2" fill="#00f5d4"/>
+									</g>
+								</svg>
+							</div>
+							<div style="flex:1; min-width:170px; display:flex; flex-direction:column; gap:5px; color:#ffffcc;">
+								<b style="color:#ffdd00; font-size:11px;" data-pa="CHOOSE MEHNDI DESIGN:" data-en="CHOOSE HENNA DESIGN:">CHOOSE MEHNDI DESIGN:</b>
+								<div style="display:grid; grid-template-columns:1fr 1fr; gap:4px;">
+									<button class="win-btn win-btn-hot" onclick="setMehndiStyle('bridal')"> 🪔 Bridal</button>
+									<button class="win-btn" onclick="setMehndiStyle('eid')" data-pa="🌙 Eid" data-en="🌙 Crescent">🌙 Eid</button>
+									<button class="win-btn win-btn-green" onclick="setMehndiStyle('peacock')" data-pa="🦚 Mor" data-en="🦚 Peacock">🦚 Mor</button>
+									<button class="win-btn" onclick="setMehndiStyle('jaali')" data-pa="💠 Jaali" data-en="💠 Lattice">💠 Jaali</button>
+								</div>
+								<b style="color:#00f5d4; font-size:10.5px;">HENNA CONE COLOR:</b>
+								<div style="display:flex; gap:5px;">
+									<button class="mehndi-swatch" style="background:#6b1108;" onclick="setMehndiColor('#6b1108', 'Maroon Henna')"></button>
+									<button class="mehndi-swatch" style="background:#260802;" onclick="setMehndiColor('#260802', 'Dark Espresso')"></button>
+									<button class="mehndi-swatch" style="background:#d99a00;" onclick="setMehndiColor('#d99a00', 'Gold Glitter')"></button>
+									<button class="mehndi-swatch" style="background:#ff0099;" onclick="setMehndiColor('#ff0099', 'Neon Pink')"></button>
+									<button class="mehndi-swatch" style="background:#006644;" onclick="setMehndiColor('#006644', 'Peacock Emerald')"></button>
+								</div>
+								<div style="display:flex; gap:4px; flex-wrap:wrap;">
+									<button class="win-btn" onclick="toggleMehndiSparkles()">✨ Stones</button>
+									<button class="win-btn" onclick="clearMehndiStamps()">🧽 Clear</button>
+								</div>
+								<div id="mehndiStatus" style="background:#000; border:1px dashed #ffdd00; padding:4px; font-size:10.5px; color:#ffdd00;">
+									Click on the hand to stamp extra henna motifs! 🪷🪔
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- ===================================================================
+         WINDOW 5: Winamp_Dhol.exe (LIVE WEB AUDIO DHOL & TUMBI DJ)
+         =================================================================== -->
+				<div class="win98-window closed green-chrome" id="win-winamp" data-title="Winamp_Dhol.exe" style="width:390px; top:365px; left:262px;">
+					<div class="title-bar">
+						<div class="title-bar-text" data-pa="🥁 DJ Butt Winamp 2.8 — Live Dhol &amp; Tumbi!" data-en="🥁 DJ Butt Winamp 2.8 — Live Punjabi Drums &amp; Folk Strings!">🥁 DJ Butt Winamp 2.8 — Live Dhol &amp; Tumbi!</div>
+						<div class="title-bar-controls">
+							<button title="Minimize" onclick="minWin('win-winamp')">_</button>
+							<button title="Close" onclick="closeWin('win-winamp')">✖</button>
+						</div>
+					</div>
+					<div class="window-body" style="padding:6px;">
+						<div class="winamp-box">
+							<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+								<span id="winampTimer" style="font-size:18px; font-weight:bold;">00:00</span>
+								<span id="trackTitle" style="font-size:10.5px; color:#ffdd00; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:255px;">▶ 01_Billo_De_Ghar_DJ_Butt_2002.mp3</span>
+							</div>
+							<canvas id="eqCanvas" width="350" height="44" style="width:100%; height:44px; background:#020a02; border:1px solid #005500;"></canvas>
+							<div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center; margin-top:5px;">
+								<button class="win-btn win-btn-green" id="playBeatBtn" onclick="toggleBhangraBeat()">▶ PLAY DHOL</button>
+								<button class="win-btn" onclick="nextTrack()">⏭ Next</button>
+								<button class="win-btn" id="tumbiToggleBtn" onclick="toggleTumbi()">🪕 Tumbi: ON</button>
+								<label style="font-size:10px; color:#ffdd00; margin-left:auto;">
+									BPM <span id="bpmVal">126</span>
+									<input type="range" id="bpmSlider" min="92" max="165" value="126" oninput="updateBpm(this.value)" style="width:65px; vertical-align:middle;" />
+								</label>
+							</div>
+							<div class="sfx-grid">
+								<button class="sfx-pad" onclick="playSfx('horn')">🎺 Truck Horn</button>
+								<button class="sfx-pad pink" onclick="playDholRoll()" data-pa="🥁 Dhol Roll" data-en="🥁 Drum Roll">🥁 Dhol Roll</button>
+								<button class="sfx-pad green" onclick="playSfx('balle')" data-pa="🕺 Balle Balle" data-en="🕺 Dance Cheer">🕺 Balle Balle</button>
+								<button class="sfx-pad teal" onclick="playSfx('modem')">📞 56k Modem</button>
+								<button class="sfx-pad" onclick="playSfx('nokia')">📱 Nokia 3330</button>
+								<button class="sfx-pad pink" onclick="triggerYahooBuzz('YOU')">💥 Yahoo Buzz</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- ===================================================================
+         WINDOW 6: Terminal.exe (UJALA PUNJABI COMMAND PROMPT)
+         =================================================================== -->
+				<div class="win98-window closed" id="win-terminal" data-title="Terminal.exe" style="width:460px; top:110px; left:270px;">
+					<div class="title-bar">
+						<div class="title-bar-text">💻 C:\UJALA\Terminal.exe</div>
+						<div class="title-bar-controls">
+							<button title="Minimize" onclick="minWin('win-terminal')">_</button>
+							<button title="Close" onclick="closeWin('win-terminal')">✖</button>
+						</div>
+					</div>
+					<div class="window-body" style="padding:6px; background:#050a05;">
+						<div class="terminal-screen" id="termOut"></div>
+						<div style="display:flex; gap:5px; margin-top:5px;">
+							<span style="color:#39ff14; font-family:Courier New; font-weight:bold; line-height:24px;">C:\UJALA&gt;</span>
+							<input id="termInput" class="retro-input" style="flex:1; background:#001a00; color:#39ff14; font-family:Courier New;" placeholder="Type help, about, skills, bhangra, mehndi, peacock..." onkeydown="if(event.key==='Enter') runTerminalCmd()" />
+							<button class="win-btn win-btn-green" onclick="runTerminalCmd()">Run</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- ===================================================================
+         WINDOW 7: Truck_Art.exe (ROAD TRUCK ART RACING GAME!)
+         =================================================================== -->
+				<div class="win98-window closed punjabi-chrome" id="win-truck" data-title="Truck_Art.exe" style="width:540px; top:60px; left:265px;">
+					<div class="title-bar">
+						<div class="title-bar-text" data-pa="🚛 Truck_Art.exe — Road Racer 2000!!" data-en="🚛 Truck_Art.exe — Highway Art Truck Racer 2000!!">🚛 Truck_Art.exe — Road Racer 2000!!</div>
+						<div class="title-bar-controls">
+							<button title="Minimize" onclick="minWin('win-truck')">_</button>
+							<button title="Close" onclick="closeWin('win-truck')">✖</button>
+						</div>
+					</div>
+					<div class="window-body" style="padding:6px; background:#14002b; color:#ffffcc;">
+						<!-- Live Racing HUD -->
+						<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; background:#090018; border:2px inset #ffdd00; padding:4px 7px; margin-bottom:5px; font-family:'Courier New', monospace; font-size:11px;">
+							<span>
+								SCORE: <b id="raceScore" style="color:#39ff14;">0</b>
+							</span>
+								BEST: <b id="raceBest" style="color:#ffdd00;">0</b>
+							</span>
+							<span>
+								LIVES: <b id="raceLives" style="color:#ff0099;">❤️❤️❤️</b>
+							</span>
+							<span style="color:#00f5d4;">
+								STYLE: <b id="truckStyleReadout">Lahore Emerald • Diamonds</b>
+							</span>
+						</div>
+
+						<!-- Racing Stage + Interactive Prompt & Game Over Overlays -->
+						<div style="position:relative; border:3px ridge #ffdd00; background:#12002a; overflow:hidden;">
+							<canvas id="truckRaceCanvas" width="516" height="250" style="display:block; width:100%; height:auto; cursor:crosshair;" title="Move or click mouse here to change your truck's pattern and colors!"></canvas>
+
+							<!-- ASK PLAYER IF THEY WANT TO PLAY OVERLAY -->
+							<div id="truckAskOverlay" style="position:absolute; inset:0; background:rgba(12,0,30,0.86); display:flex; align-items:center; justify-content:center; padding:12px;">
+								<div style="background:#c0c0c0; color:#000; border-top:2px solid #fff; border-left:2px solid #fff; border-right:2px solid #000; border-bottom:2px solid #000; box-shadow:5px 5px 0 rgba(0,0,0,0.75); width:370px; max-width:95%;">
+									<div style="background:linear-gradient(90deg, #8b004b, #ff0099, #ff8800); color:#ffffcc; padding:4px 8px; font-weight:bold; font-size:11.5px;" data-pa="🏁 GT ROAD TRUCK ART RACER 2002" data-en="🏁 HIGHWAY TRUCK ART RACER 2002">
+										🏁 Road Racer 2000!!
+									</div>
+									<div style="padding:10px; text-align:center; font-size:12px; line-height:1.45;">
+										<div style="font-weight:900; font-size:14px; color:#6b1108; margin-bottom:5px;" data-pa="🚛 Do you want to play GT Road Racer?" data-en="🚛 Do you want to play Highway Truck Racer?">
+											🚛 Do you want to play Road Racer?
+										</div>
+										<div style="background:#fffef2; border:2px inset #808080; padding:6px; font-size:11px; text-align:left; margin-bottom:9px;">
+											<div>
+												<b>⬆️ ⬇️ ⬅️ ➡️ Arrow Keys:</b> Drive, switch lanes &amp; dodge rickshaws!
+											</div>
+											<div>
+												<b>🖱️ Move / Click Mouse:</b> Morph your truck's <b>patterns &amp; colors</b> live!
+											</div>
+											<div data-pa="☕ Collect Chai &amp; ✿ Marigolds for bonus points! (Space = Horn!)" data-en="☕ Collect Spiced Tea &amp; ✿ Marigolds for bonus points! (Space = Horn!)">
+												<b>☕ Collect Chai &amp; ✿ Marigolds</b> for bonus points! (Space = Horn!)
+											</div>
+										</div>
+										<div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+											<button class="win-btn win-btn-green" onclick="startTruckRace()">🏁 YES, LET'S RACE!!</button>
+											<button class="win-btn" onclick="dismissTruckAsk()">🎨 No, Just Paint 🚛 </button>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- GAME OVER OVERLAY -->
+							<div id="truckOverOverlay" style="position:absolute; inset:0; background:rgba(20,0,28,0.88); display:none; align-items:center; justify-content:center; padding:12px;">
+								<div style="background:#c0c0c0; color:#000; border:3px outset #fff; box-shadow:5px 5px 0 #000; width:310px; text-align:center;">
+									<div style="background:linear-gradient(90deg, #cc0000, #ff6600); color:#ffff00; padding:4px 8px; font-weight:bold;" data-pa="💥 OYE!! TRAFFIC JAM ON ROAD!!" data-en="💥 OH NO!! TRAFFIC JAM ON THE HIGHWAY!!">
+										💥 OYE!! TRAFFIC JAM ON ROAD!!
+									</div>
+									<div style="padding:12px;">
+										<div style="font-size:15px; font-weight:bold; color:#6b1108;">
+											FINAL SCORE: <span id="raceFinalScore">0</span>
+										</div>
+										<div style="font-size:11px; color:#333; margin:4px 0 10px;">
+											Best Score: <b id="raceFinalBest">0</b> — <span data-pa="Chak de phatte!" data-en="Way to go!">Chak de phatte!</span>
+										</div>
+										<div style="display:flex; justify-content:center; gap:6px;">
+											<button class="win-btn win-btn-green" onclick="startTruckRace()">🏁 Race Again!</button>
+											<button class="win-btn" onclick="dismissTruckAsk()">🎨 Free Paint Mode</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Bottom Controls: Shayari + Quick Actions -->
+						<div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; align-items:center;">
+							<select id="shayariPreset" class="retro-select" onchange="applyShayariPreset()">
+								<option value="DIGITAL ART FINAL">★ Digital Art Final ★</option>
+								<option value="NOSTALGIA OF MY BRAIN">Nostalgia of My Brain</option>
+								<option value="DEKH MAGAR PYAAR SE" data-pa-val="DEKH MAGAR PYAAR SE" data-en-val="LOOK, BUT WITH LOVE" data-pa="Dekh Magar Pyaar Se" data-en="Look, But With Love">Dekh Magar Pyaar Se</option>
+								<option value="WAKE FOREST BOUND!!">Wake Forest Bound!!</option>
+								<option value="CHAK DE PHATTE OYE!!" data-pa-val="CHAK DE PHATTE OYE!!" data-en-val="LET'S ROCK IT!!" data-pa="Chak De Phatte Oye!!" data-en="Let's Rock It!!">Chak De Phatte Oye!!</option>
+							</select>
+							<input id="customShayariInput" class="retro-input" placeholder="Custom truck text..." maxlength="24" oninput="setCustomShayari(this.value)" style="flex:1; min-width:105px;" />
+							<button class="win-btn win-btn-green" onclick="startTruckRace()">🏁 Race!</button>
+							<button class="win-btn" onclick="cycleTruckPaint(true)">🎨 Pattern</button>
+							<button class="win-btn win-btn-hot" onclick="honkTruck()">🎺 HONK!</button>
+						</div>
+						<div style="font-size:10.5px; color:#ffdd00; margin-top:4px; text-align:center;">
+							🕹️ <b>Arrow Keys</b> to move truck|🖱️ <b>Move or Click Mouse</b> on road to change truck <b>patterns &amp; colors</b>!
+						</div>
+						<div class="truck-touch-pad" aria-label="Touch controls">
+							<button class="win-btn" data-k="ArrowLeft">◀</button>
+							<button class="win-btn" data-k="ArrowUp">▲</button>
+							<button class="win-btn" data-k="ArrowDown">▼</button>
+							<button class="win-btn" data-k="ArrowRight">▶</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- ===================================================================
+         WINDOW 8: Chat Zone (LIVE RETRO CHATROOM)
+         =================================================================== -->
+				<div class="win98-window closed" id="win-chat" data-title="Chat Zone" style="width:415px; top:120px; left:300px;">
+					<div class="title-bar">
+						<div class="title-bar-text">
+							💬 Chat Zone <span id="chatSyncBadge" style="font-size:9px; background:#e8f5e9; color:#006600; padding:0 4px; border-radius:2px;">🟢 LIVE</span>
+						</div>
+						<div class="title-bar-controls">
+							<button title="Minimize" onclick="minWin('win-chat')">_</button>
+							<button title="Close" onclick="closeWin('win-chat')">✖</button>
+						</div>
+					</div>
+					<div class="window-body">
+						<div class="chat-box" id="chatWindow"></div>
+						<div style="display:flex; gap:4px; margin-top:6px; flex-wrap:wrap;">
+							<input id="chatNick" class="retro-input" value="Guest_02" maxlength="24" placeholder="Your name" style="width:105px; font-weight:bold;" />
+							<input id="chatInput" class="retro-input" maxlength="220" placeholder="Say hi or spill the tea..." style="flex:1; min-width:110px;" onkeydown="if(event.key==='Enter') sendChat()" />
+							<button class="win-btn" onclick="sendChat()">Send</button>
+							<button class="win-btn win-btn-hot" onclick="triggerYahooBuzz('CHAT ZONE')">⚡ BUZZ!</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- ===================================================================
+         WINDOW 9: Nokia_3330.exe (RINGTONE COMPOSER)
+         =================================================================== -->
+				<div class="win98-window closed punjabi-chrome" id="win-nokia" data-title="Nokia_3330.exe" style="width:370px; top:140px; left:340px;">
+					<div class="title-bar">
+						<div class="title-bar-text">📱 Nokia 3330 Punjabi Ringtone Composer</div>
+						<div class="title-bar-controls">
+							<button title="Minimize" onclick="minWin('win-nokia')">_</button>
+							<button title="Close" onclick="closeWin('win-nokia')">✖</button>
+						</div>
+					</div>
+					<div class="window-body" style="background:#160030; color:#ffffcc;">
+						<div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center;">
+							<div class="nokia-body">
+								<div style="text-align:center; color:#cfd8e6; font-size:9px; font-weight:bold; letter-spacing:2px;">NOKIA</div>
+								<div class="nokia-lcd">
+									<div>MOBILINK JAZZ</div>
+									<div id="nokiaMsg" style="margin-top:3px;">♪ Tap keys or play!</div>
+								</div>
+								<div class="nokia-keys">
+									<button class="nokia-key" onclick="pressNokiaKey('1', 523.25)">1</button>
+									<button class="nokia-key" onclick="pressNokiaKey('2', 587.33)">2</button>
+									<button class="nokia-key" onclick="pressNokiaKey('3', 659.25)">3</button>
+									<button class="nokia-key" onclick="pressNokiaKey('4', 698.46)">4</button>
+									<button class="nokia-key" onclick="pressNokiaKey('5', 783.99)">5</button>
+									<button class="nokia-key" onclick="pressNokiaKey('6', 880.00)">6</button>
+									<button class="nokia-key" onclick="pressNokiaKey('7', 987.77)">7</button>
+									<button class="nokia-key" onclick="pressNokiaKey('8', 1046.50)">8</button>
+									<button class="nokia-key" onclick="pressNokiaKey('9', 1174.66)">9</button>
+								</div>
+							</div>
+							<div style="flex:1; min-width:155px; display:flex; flex-direction:column; gap:5px;">
+								<button class="win-btn win-btn-green" onclick="playNokiaPreset('bhangra')" data-pa="▶ Bhangra Hook" data-en="▶ Folk Dance Hook">▶ Bhangra Hook</button>
+								<button class="win-btn" onclick="playNokiaPreset('nokia')">▶ Classic Nokia Tune</button>
+								<button class="win-btn" onclick="playNokiaPreset('tumbi')" data-pa="▶ Fast Tumbi Mix" data-en="▶ Fast Folk String Mix">▶ Fast Tumbi Mix</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- ===================================================================
+         WINDOW 10: Guestbook.exe
+         =================================================================== -->
+				<div class="win98-window closed punjabi-chrome" id="win-guestbook" data-title="Guestbook.exe" style="width:410px; top:160px; left:280px;">
+					<div class="title-bar">
+						<div class="title-bar-text">📖 Sign Ujala's Cyber Guestbook!!</div>
+						<div class="title-bar-controls">
+							<button title="Minimize" onclick="minWin('win-guestbook')">_</button>
+							<button title="Close" onclick="closeWin('win-guestbook')">✖</button>
+						</div>
+					</div>
+					<div class="window-body" style="background:#14002a; color:#ffffcc;">
+						<div id="guestbookList" style="max-height:145px; overflow-y:auto; background:#090018; border:2px inset #ff0099; padding:6px; margin-bottom:6px; font-size:11.5px;"></div>
+						<div style="display:flex; gap:4px; margin-bottom:4px;">
+							<input id="gbName" class="retro-input" placeholder="Your Name" style="flex:1;" />
+							<input id="gbCity" class="retro-input" placeholder="City (e.g. Boston)" style="flex:1;" />
+						</div>
+						<div style="display:flex; gap:4px;">
+							<input id="gbMsg" class="retro-input" placeholder="Leave a note⌨️ for Ujala..." style="flex:1;" onkeydown="if(event.key==='Enter') signGuestbook()" />
+							<button class="win-btn win-btn-hot" onclick="signGuestbook()">✨ Sign!</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- ===================================================================
+         WINDOW 11: MS_Paint.exe (CLASSIC WINDOWS 98 PAINT STUDIO!)
+         =================================================================== -->
+				<div class="win98-window closed" id="win-paint" data-title="MS_Paint.exe" style="width:575px; top:48px; left:270px;">
+					<div class="title-bar">
+						<div class="title-bar-text">🖌️ untitled - Paint (Windows 98)</div>
+						<div class="title-bar-controls">
+							<button title="Minimize" onclick="minWin('win-paint')">_</button>
+							<button title="Close" onclick="closeWin('win-paint')">✖</button>
+						</div>
+					</div>
+					<!-- Classic Win98 Paint Menu Bar + Quick Actions -->
+					<div class="paint-menubar">
+						<button class="win-btn" onclick="paintClear(true)" title="Start a fresh white canvas">📄 New</button>
+						<button class="win-btn" onclick="paintUndo()" title="Undo last stroke (Ctrl+Z)">↩️ Undo</button>
+						<button class="win-btn win-btn-green" onclick="paintSavePng()" title="Download your artwork as PNG!">💾 Save PNG</button>
+						<button class="win-btn" onclick="savePaintInNewTab()" title="Open artwork in a new tab (great for saving on phones!)">🌐 New Tab</button>
+						<button class="win-btn win-btn-hot" onclick="paintSaveToGallery()" title="Publish your drawing live into Your Studio Gallery!">🖌️ Pin to Gallery</button>
+						<label style="margin-left:auto; display:inline-flex; align-items:center; gap:4px; font-size:10.5px;">
+							<input type="checkbox" id="paintFillShape" /> Fill Shapes
+						</label>
+					</div>
+					<!-- Main Paint Area: Left 2-Column Toolbox + Right Sunken Canvas -->
+					<div class="paint-workspace">
+						<div class="paint-toolbox">
+							<div class="paint-tool-grid" id="paintToolGrid">
+								<button class="paint-tool-btn" data-tool="pencil" onclick="selectPaintTool('pencil', this)" title="Pencil (Crisp 1px)">✏️</button>
+								<button class="paint-tool-btn selected" data-tool="brush" onclick="selectPaintTool('brush', this)" title="Brush">🖌️</button>
+								<button class="paint-tool-btn" data-tool="spray" onclick="selectPaintTool('spray', this)" title="Airbrush / Spray Can">💨</button>
+								<button class="paint-tool-btn" data-tool="bucket" onclick="selectPaintTool('bucket', this)" title="Fill With Color (Bucket)">🪣</button>
+								<button class="paint-tool-btn" data-tool="line" onclick="selectPaintTool('line', this)" title="Line">📏</button>
+								<button class="paint-tool-btn" data-tool="rect" onclick="selectPaintTool('rect', this)" title="Rectangle">⬜</button>
+								<button class="paint-tool-btn" data-tool="ellipse" onclick="selectPaintTool('ellipse', this)" title="Ellipse / Circle">⭕</button>
+								<button class="paint-tool-btn" data-tool="stamp" onclick="selectPaintTool('stamp', this)" title="Henna Flower Stamp">🪷</button>
+								<button class="paint-tool-btn" data-tool="eraser" onclick="selectPaintTool('eraser', this)" title="Eraser">🧽</button>
+								<button class="paint-tool-btn" data-tool="picker" onclick="selectPaintTool('picker', this)" title="Pick Color (Eyedropper)">💧</button>
+							</div>
+							<!-- Classic Brush Size Selector -->
+							<div class="paint-size-box" title="Brush / Line Size">
+								<button class="paint-size-dot" onclick="selectPaintSize(2, this)">
+									<span style="width:4px; height:4px; border-radius:50%; background:#000; display:block;"></span>
+								</button>
+								<button class="paint-size-dot selected" onclick="selectPaintSize(5, this)">
+									<span style="width:7px; height:7px; border-radius:50%; background:#000; display:block;"></span>
+								</button>
+								<button class="paint-size-dot" onclick="selectPaintSize(11, this)">
+									<span style="width:10px; height:10px; border-radius:50%; background:#000; display:block;"></span>
+								</button>
+								<button class="paint-size-dot" onclick="selectPaintSize(20, this)">
+									<span style="width:13px; height:13px; border-radius:50%; background:#000; display:block;"></span>
+								</button>
+							</div>
+						</div>
+						<div class="paint-canvas-well">
+							<canvas id="msPaintCanvas" width="470" height="275"></canvas>
+						</div>
+					</div>
+					<!-- Classic Windows 98 Bottom 28-Color Palette -->
+					<div class="paint-palette-bar">
+						<div class="paint-active-colors" title="Foreground (Left-click) / Background (Right-click)">
+							<div class="paint-color-bg" id="paintBgSwatch"></div>
+							<div class="paint-color-fg" id="paintFgSwatch"></div>
+						</div>
+						<div class="paint-swatches" id="paintSwatches"></div>
+					</div>
+					<!-- Classic Win98 Paint Status Bar -->
+					<div class="paint-statusbar">
+						<span id="paintStatusMsg">For Help, click any tool — Left-click color = Primary, Right-click = Secondary.</span>
+						<span class="paint-status-cell" id="paintCoords">0, 0 px</span>
+					</div>
+				</div>
+
+			</div>
+
+			<!-- =======================================================================
+       FLOATING CHACHA MOR (ROYAL PUNJABI PEACOCK GUIDE & COMPANION)
+       ======================================================================= -->
+			<div class="mor-buddy">
+				<div class="mor-bubble" id="morBubble">
+					<div class="mor-bubble-head">
+						<span data-pa="🦚 Chacha Mor — Guide" data-en="🦚 Uncle Peacock — Guide">🦚 Chacha Mor — Guide</span>
+						<div style="display:flex; gap:2px;">
+							<button class="mor-mini-btn" onclick="toggleMorFeathers()" title="Open / Close / Auto-Fan Feathers">🦚</button>
+							<button class="mor-mini-btn" onclick="pokeMor()" title="Say something random!">🎲</button>
+							<button class="mor-mini-btn" onclick="toggleMorBubble()" title="Minimize / Expand Guide">_</button>
+						</div>
+					</div>
+					<div id="morBody">
+						<div id="morText" style="font-weight:bold; line-height:1.35;">
+							"Hope you are having fun!! &amp; Click a shortcut below &amp; I'll guide you around — or poke me to fan my feathers!!"
+						</div>
+						<div class="mor-nav-grid" title="Quick Website Navigation">
+							<button class="mor-nav-chip" onclick="morNavigate('about')">📝 About</button>
+							<button class="mor-nav-chip" onclick="morNavigate('art')">🖼️ HS Art</button>
+							<button class="mor-nav-chip" onclick="morNavigate('paint')">🖌️ Paint</button>
+							<button class="mor-nav-chip" onclick="morNavigate('truck')">🚛 Race</button>
+							<button class="mor-nav-chip" onclick="morNavigate('mehndi')" data-pa="🪷 Mehndi" data-en="🪷 Henna">🪷 Mehndi</button>
+							<button class="mor-nav-chip" onclick="morNavigate('dhol')" data-pa="🥁 Dhol" data-en="🥁 Drums">🥁 Dhol</button>
+							<button class="mor-nav-chip" onclick="morNavigate('chat')">💬 Chat</button>
+							<button class="mor-nav-chip" onclick="morNavigate('terminal')">💻 Shell</button>
+						</div>
+					</div>
+				</div>
+				<svg class="mor-avatar feathers-auto" id="morSvg" width="118" height="106" viewBox="0 0 130 116" onclick="pokeMor()" title="Click to fan feathers &amp; hear random tips!">
+					<defs>
+						<radialGradient id="morNeckGrad" cx="40%" cy="35%" r="65%">
+							<stop offset="0%" stop-color="#00f5d4"/>
+							<stop offset="45%" stop-color="#0055ff"/>
+							<stop offset="100%" stop-color="#001a66"/>
+						</radialGradient>
+						<radialGradient id="morTailGrad" cx="50%" cy="75%" r="65%">
+							<stop offset="0%" stop-color="#006633"/>
+							<stop offset="65%" stop-color="#00aa55"/>
+							<stop offset="100%" stop-color="#004422"/>
+						</radialGradient>
+					</defs>
+					<!-- Animated Opening & Closing Peacock Feathers -->
+					<g id="peacockTail">
+						<path d="M65 86 L12 68 Q6 42 22 24 Q42 6 65 6 Q88 6 108 24 Q124 42 118 68 Z" fill="url(#morTailGrad)" stroke="#ffdd00" stroke-width="2.2"/>
+						<g stroke="#39ff14" stroke-opacity="0.55" stroke-width="1.3">
+							<line x1="65" y1="84" x2="20" y2="56"/>
+							<line x1="65" y1="84" x2="26" y2="34"/>
+							<line x1="65" y1="84" x2="44" y2="18"/>
+							<line x1="65" y1="84" x2="65" y2="12"/>
+							<line x1="65" y1="84" x2="86" y2="18"/>
+							<line x1="65" y1="84" x2="104" y2="34"/>
+							<line x1="65" y1="84" x2="110" y2="56"/>
+						</g>
+						<ellipse cx="22" cy="56" rx="8" ry="6" transform="rotate(-24 22 56)" fill="#ffdd00" stroke="#00f5d4" stroke-width="1.4"/>
+						<circle cx="22" cy="56" r="3.8" fill="#0033cc"/>
+						<circle cx="22" cy="56" r="1.8" fill="#ff0099"/>
+						<ellipse cx="30" cy="34" rx="8.5" ry="6.2" transform="rotate(-48 30 34)" fill="#ffdd00" stroke="#00f5d4" stroke-width="1.4"/>
+						<circle cx="30" cy="34" r="4" fill="#0033cc"/>
+						<circle cx="30" cy="34" r="1.9" fill="#ff0099"/>
+						<ellipse cx="46" cy="20" rx="8.5" ry="6.2" transform="rotate(-70 46 20)" fill="#ffdd00" stroke="#00f5d4" stroke-width="1.4"/>
+						<circle cx="46" cy="20" r="4" fill="#0033cc"/>
+						<circle cx="46" cy="20" r="1.9" fill="#ff0099"/>
+						<ellipse cx="65" cy="15" rx="6.5" ry="9" fill="#ffdd00" stroke="#00f5d4" stroke-width="1.5"/>
+						<circle cx="65" cy="15" r="4.2" fill="#0033cc"/>
+						<circle cx="65" cy="15" r="2" fill="#ff0099"/>
+						<ellipse cx="84" cy="20" rx="8.5" ry="6.2" transform="rotate(70 84 20)" fill="#ffdd00" stroke="#00f5d4" stroke-width="1.4"/>
+						<circle cx="84" cy="20" r="4" fill="#0033cc"/>
+						<circle cx="84" cy="20" r="1.9" fill="#ff0099"/>
+						<ellipse cx="100" cy="34" rx="8.5" ry="6.2" transform="rotate(48 100 34)" fill="#ffdd00" stroke="#00f5d4" stroke-width="1.4"/>
+						<circle cx="100" cy="34" r="4" fill="#0033cc"/>
+						<circle cx="100" cy="34" r="1.9" fill="#ff0099"/>
+						<ellipse cx="108" cy="56" rx="8" ry="6" transform="rotate(24 108 56)" fill="#ffdd00" stroke="#00f5d4" stroke-width="1.4"/>
+						<circle cx="108" cy="56" r="3.8" fill="#0033cc"/>
+						<circle cx="108" cy="56" r="1.8" fill="#ff0099"/>
+					</g>
+					<!-- Plump Sapphire Body -->
+					<ellipse cx="65" cy="84" rx="18" ry="20" fill="url(#morNeckGrad)" stroke="#ffdd00" stroke-width="2"/>
+					<path d="M51 78 Q65 92 79 78" fill="none" stroke="#ffdd00" stroke-width="2"/>
+					<path d="M54 85 Q65 96 76 85" fill="none" stroke="#ff0099" stroke-width="2"/>
+					<!-- Animated Bobbing Neck, Head & Kalgi Crest -->
+					<g id="peacockHead">
+						<path d="M57 70 C55 56 56 44 65 40 C74 44 75 56 73 70 Z" fill="url(#morNeckGrad)" stroke="#00f5d4" stroke-width="1.5"/>
+						<circle cx="65" cy="40" r="11" fill="url(#morNeckGrad)" stroke="#ffdd00" stroke-width="1.8"/>
+						<g stroke="#ffdd00" stroke-width="1.8" stroke-linecap="round">
+							<line x1="62" y1="30" x2="56" y2="20"/>
+							<line x1="65" y1="29" x2="65" y2="18"/>
+							<line x1="68" y1="30" x2="74" y2="20"/>
+						</g>
+						<circle cx="56" cy="19" r="2.4" fill="#ff0099"/>
+						<circle cx="65" cy="17" r="2.6" fill="#00f5d4"/>
+						<circle cx="74" cy="19" r="2.4" fill="#39ff14"/>
+						<ellipse cx="60" cy="40" rx="3.3" ry="2.5" fill="#fff"/>
+						<circle cx="60" cy="40" r="1.5" fill="#000"/>
+						<ellipse cx="70" cy="40" rx="3.3" ry="2.5" fill="#fff"/>
+						<circle cx="70" cy="40" r="1.5" fill="#000"/>
+						<polygon points="61,44 69,44 65,51" fill="#ffdd00" stroke="#994400" stroke-width="1.2"/>
+					</g>
+					<path d="M58 103 L55 113 M55 113 L50 113 M55 113 L59 113 M72 103 L75 113 M75 113 L71 113 M75 113 L80 113" stroke="#ffaa00" stroke-width="2.4" stroke-linecap="round"/>
+				</svg>
+			</div>
+
+			<!-- =======================================================================
+       START MENU POPUP
+       ======================================================================= -->
+			<div id="startMenu">
+				<div class="start-sidebar">UJALA-OS 2002 🇵🇰</div>
+				<div class="start-items">
+					<button class="start-item" onclick="openWin('win-about'); closeStartMenu()">📝 About_Me.txt (Ujala Mazhar)</button>
+					<button class="start-item" onclick="openWin('win-creative'); closeStartMenu()">🎨 Creative_Works.exe</button>
+					<button class="start-item" onclick="openHighSchoolArt(); closeStartMenu()">🖼️ High School Art</button>
+					<button class="start-item" onclick="openYourStudioGallery(); closeStartMenu()">🖌️ Your Studio Gallery</button>
+					<button class="start-item" onclick="openWin('win-paint'); closeStartMenu()">🖌️ MS_Paint.exe (Win98 Paint)</button>
+					<button class="start-item" onclick="openWin('win-terminal'); closeStartMenu()">💻 Terminal.exe</button>
+					<div class="start-divider"></div>
+					<button class="start-item" onclick="openWin('win-mehndi'); closeStartMenu()" data-pa="🪷 Bridal Mehndi Studio" data-en="🪷 Bridal Henna Studio">🪷 Bridal Mehndi Studio</button>
+					<button class="start-item" onclick="openWin('win-winamp'); closeStartMenu()" data-pa="🥁 Winamp Dhol &amp; Tumbi" data-en="🥁 Winamp Drums &amp; Folk Strings">🥁 Winamp Dhol &amp; Tumbi</button>
+					<button class="start-item" onclick="openWin('win-truck'); closeStartMenu()" data-pa="🚛 Truck_Art.exe (GT Road Racer)" data-en="🚛 Truck_Art.exe (Highway Racer)">🚛 Truck_Art.exe (GT Road Racer)</button>
+					<button class="start-item" onclick="openWin('win-chat'); closeStartMenu()">💬 Chat Zone</button>
+					<button class="start-item" onclick="openWin('win-nokia'); closeStartMenu()">📱 Nokia 3310 Composer</button>
+					<button class="start-item" onclick="openWin('win-guestbook'); closeStartMenu()">📖 Sign Guestbook</button>
+					<div class="start-divider"></div>
+					<button class="start-item" id="startTranslateBtn" onclick="toggleEnglishMode(); closeStartMenu()">🌐 Translate Everything to English</button>
+					<button class="start-item" onclick="toggleWallpaper(); closeStartMenu()">🖼️ Switch Desktop Wallpaper</button>
+					<button class="start-item" onclick="toggleWapda(); closeStartMenu()" data-pa="⚡ WAPDA Load-Shedding Mode" data-en="⚡ Power Outage Mode">⚡ WAPDA Load-Shedding Mode</button>
+					<button class="start-item" onclick="cascadeWindows(); closeStartMenu()">📐 Cascade Open Windows</button>
+					<button class="start-item" onclick="openAllChaos(); closeStartMenu()">🪟 MAX CHAOS!</button>
+					<button class="start-item" onclick="toggleDhamaal(); closeStartMenu()" data-pa="🔥 Dhamaal Party Mode" data-en="🪩 Party Mode">🔥 Dhamaal Party Mode</button>
+				</div>
+			</div>
+
+			<!-- =======================================================================
+       WINDOWS 98 BOTTOM TASKBAR + SYSTEM TRAY HEART + LIVE CLOCK
+       ======================================================================= -->
+			<div id="taskbar">
+				<button class="start-btn" id="startBtn" onclick="toggleStartMenu(event)">
+					<span style="font-size:14px;">🦚</span> Start
+				</button>
+				<div class="taskbar-windows" id="taskbarWindows"></div>
+				<div class="system-tray">
+					<span class="tray-icon" id="trayTranslate" title="Translate Website (English / Punjabi)" onclick="toggleEnglishMode()">🌐</span>
+					<span class="tray-icon" title="Click for a note from Ujala!" onclick="openHeartNote()">❤️</span>
+					<span class="tray-icon" title="Toggle Drum Beat" onclick="toggleBhangraBeat()">🔊</span>
+					<span class="tray-icon" title="Power Outage Mode" onclick="toggleWapda()">⚡</span>
+					<span id="taskbarClock" style="font-family:Tahoma; font-weight:bold; padding-left:2px;">12:00 PM</span>
+				</div>
+			</div>
+
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>

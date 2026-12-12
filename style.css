@@ -1,0 +1,1261 @@
+			/* =========================================================================
+			UJALA-OS: WINDOWS 98 PORTFOLIO × PAKISTANI PUNJABI CYBER MELA
+			
+			========================================================================= */
+			* { box-sizing: border-box; }
+
+			:root {
+			--win-grey: #c0c0c0;
+			--win-light: #ffffff;
+			--win-shadow: #808080;
+			--win-dark: #404040;
+			--win-navy: #000080;
+			--win-teal: #008080;
+			--truck-pink: #ff0099;
+			--truck-gold: #ffdd00;
+			--truck-teal: #00f5d4;
+			--truck-lime: #39ff14;
+			--henna-deep: #6b1108;
+			}
+
+			html, body {
+			margin: 0;
+			padding: 0;
+			width: 100%;
+			height: 100%;
+			overflow: hidden;
+			font-family: 'Tahoma', 'MS Sans Serif', 'Verdana', Arial, sans-serif;
+			font-size: 12px;
+			color: #000000;
+			user-select: none;
+			cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpolygon points='2,2 19,10 12,13 9,20' fill='%23ffdd00' stroke='%23ff0099' stroke-width='1.8'/%3E%3Ccircle cx='18' cy='18' r='2.8' fill='%2300f5d4'/%3E%3C/svg%3E") 2 2, auto;
+			}
+
+			/* Animations */
+			@keyframes blinkFast { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
+			@keyframes marqueeLeft { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+			@keyframes marqueeRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0%); } }
+			@keyframes bgDisco { 0% { filter: hue-rotate(0deg) saturate(1.25); } 50% { filter: hue-rotate(40deg) saturate(1.6); } 100% { filter: hue-rotate(0deg) saturate(1.25); } }
+			@keyframes buzzShake {
+			0% { transform: translate(0, 0); } 25% { transform: translate(-7px, 4px); }
+			50% { transform: translate(7px, -4px); } 75% { transform: translate(-5px, -3px); } 100% { transform: translate(5px, 3px); }
+			}
+			@keyframes danceJiggle {
+			0%, 100% { transform: rotate(-5deg) scale(1); }
+			25% { transform: rotate(5deg) scale(1.06) translateY(-4px); }
+			50% { transform: rotate(-4deg) scale(1.02); }
+			75% { transform: rotate(6deg) scale(1.07) translateY(-5px); }
+			}
+			@keyframes peacockFan {
+			0%, 100% { transform: scale(1) rotate(0deg); }
+			50% { transform: scale(1.09) rotate(2deg); }
+			}
+			@keyframes rainbowText {
+			0% { color: #ff0099; } 25% { color: #ffdd00; } 50% { color: #39ff14; } 75% { color: #00f5d4; } 100% { color: #ff0099; }
+			}
+			@keyframes pulseGlow {
+			0%, 100% { box-shadow: 0 0 5px #ffdd00, 0 0 10px #ff0099; }
+			50% { box-shadow: 0 0 12px #39ff14, 0 0 22px #00f5d4; }
+			}
+
+			.blink { animation: blinkFast 0.8s steps(1) infinite; }
+			.rainbow-text { animation: rainbowText 2.4s linear infinite; }
+			.dancing { animation: danceJiggle 0.45s ease-in-out infinite; }
+			.dancing #peacockTail { transform-origin: 65px 80px; animation: peacockFan 0.55s ease-in-out infinite; }
+			body.dhamaal-mode #desktopViewport { animation: bgDisco 0.7s linear infinite; }
+			body.buzz-shake { animation: buzzShake 0.08s linear 8; }
+
+			/* Full Layout Stack: Top Marquees -> Desktop Workspace -> Fixed Bottom Taskbar */
+			.os-shell {
+			display: flex;
+			flex-direction: column;
+			width: 100vw;
+			height: 100vh;
+			}
+
+			/* Top Marquee Mehndi/Chamakpatti Chrome */
+			.top-marquee {
+			overflow: hidden;
+			white-space: nowrap;
+			background: linear-gradient(90deg, #5c0033, #004d26, #001a66, #5c0033);
+			color: #ffdd00;
+			font-family: 'Comic Sans MS', 'Verdana', cursive;
+			font-size: 12px;
+			font-weight: bold;
+			padding: 3px 0;
+			border-bottom: 2px solid #ffdd00;
+			text-shadow: 1px 1px #000;
+			flex-shrink: 0;
+			}
+			.top-marquee.urdu {
+			background: #ffdd00;
+			color: #880000;
+			font-size: 13px;
+			text-shadow: none;
+			border-bottom: 2px dashed #006600;
+			padding: 2px 0;
+			}
+			.marquee-track { display: inline-block; white-space: nowrap; }
+			.marquee-track.left { animation: marqueeLeft 28s linear infinite; }
+			.marquee-track.right { animation: marqueeRight 32s linear infinite; }
+			.top-marquee:hover .marquee-track { animation-play-state: paused; }
+
+			.chamakpatti-strip {
+			height: 9px;
+			width: 100%;
+			flex-shrink: 0;
+			background: repeating-linear-gradient(135deg, #ff0099 0 9px, #ffdd00 9px 18px, #006600 18px 27px, #00f5d4 27px 36px, #ff3300 36px 45px);
+			border-bottom: 1px solid #000;
+			}
+			.mehndi-lace-strip {
+			height: 16px;
+			width: 100%;
+			flex-shrink: 0;
+			background-color: #4a0a14;
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='16' viewBox='0 0 56 16'%3E%3Cpath d='M0 15 Q14 1 28 15 Q42 1 56 15' fill='none' stroke='%23ffdd00' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='5' r='2' fill='%23ffdd00'/%3E%3Ccircle cx='42' cy='5' r='2' fill='%23ff0099'/%3E%3Ccircle cx='28' cy='11' r='1.7' fill='%2300f5d4'/%3E%3C/svg%3E");
+			border-bottom: 2px ridge #ffdd00;
+			}
+
+			/* =========================================================================
+			DESKTOP CANVAS (Default: Custom Sunset Photo, plus Mehndi Night 98 Teal)
+			========================================================================= */
+			#desktopViewport {
+			position: relative;
+			flex: 1;
+			overflow: hidden;
+			background-color: #1a1026;
+			background-image: url("images/wallpaper.webp");
+			background-size: cover;
+			background-position: center center;
+			background-repeat: no-repeat;
+			}
+
+			#desktopViewport.wallpaper-night {
+			background-color: #0b0024;
+			background-size: auto;
+			background-repeat: repeat;
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='136' viewBox='0 0 136 136'%3E%3Crect width='136' height='136' fill='%230e0129'/%3E%3Cg fill='none' stroke='%23f2b632' stroke-opacity='0.28' stroke-width='1.2'%3E%3Ccircle cx='68' cy='68' r='26'/%3E%3Ccircle cx='68' cy='68' r='16' stroke-dasharray='3 2'/%3E%3Cpath d='M68 35 Q75 49 68 54 Q61 49 68 35 M68 101 Q75 87 68 82 Q61 87 68 101 M35 68 Q49 75 54 68 Q49 61 35 68 M101 68 Q87 75 82 68 Q87 61 101 68'/%3E%3Cpath d='M16 20 C28 8 38 24 24 34 C16 39 8 28 16 20 Z' stroke='%23ff4da6' stroke-opacity='0.34'/%3E%3Cpath d='M120 116 C108 128 98 112 112 102 C120 97 128 108 120 116 Z' stroke='%2300f5d4' stroke-opacity='0.32'/%3E%3C/g%3E%3Ccircle cx='68' cy='68' r='6' fill='%23ff0099' fill-opacity='0.25' stroke='%23ffdd00' stroke-opacity='0.45'/%3E%3Ccircle cx='16' cy='116' r='2' fill='%23ffdd00' fill-opacity='0.65'/%3E%3Ccircle cx='116' cy='18' r='2' fill='%2300f5d4' fill-opacity='0.65'/%3E%3C/svg%3E");
+			}
+
+			#desktopViewport.wallpaper-teal {
+			background-color: #008080;
+			background-size: auto;
+			background-repeat: repeat;
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Crect width='140' height='140' fill='%23008080'/%3E%3Cg fill='none' stroke='%23ffdd88' stroke-opacity='0.26' stroke-width='1.3'%3E%3Ccircle cx='70' cy='70' r='25'/%3E%3Ccircle cx='70' cy='70' r='14' stroke-dasharray='3 2'/%3E%3Cpath d='M70 38 Q76 52 70 57 Q64 52 70 38 M70 102 Q76 88 70 83 Q64 88 70 102 M38 70 Q52 76 57 70 Q52 64 38 70 M102 70 Q88 76 83 70 Q88 64 102 70'/%3E%3Cpath d='M16 18 C28 8 36 22 24 32 C16 36 8 26 16 18 Z'/%3E%3C/g%3E%3C/svg%3E");
+			}
+
+			/* Decorative Watermark Header Badge Floating Top-Right on Desktop */
+			.desktop-watermark {
+			position: absolute;
+			top: 10px;
+			right: 14px;
+			z-index: 5;
+			background: linear-gradient(135deg, rgba(18, 0, 44, 0.92), rgba(74, 10, 20, 0.92));
+			border: 3px ridge #ffdd00;
+			box-shadow: 0 0 0 2px #ff0099, 4px 4px 0 rgba(0, 0, 0, 0.7);
+			padding: 6px 10px;
+			color: #ffffcc;
+			text-align: right;
+			max-width: 315px;
+			pointer-events: auto;
+			}
+			.watermark-title {
+			font-family: 'Impact', 'Arial Black', sans-serif;
+			font-size: 18px;
+			color: #ffdd00;
+			text-shadow: 2px 2px #ff0099, 3px 3px #000;
+			letter-spacing: 1px;
+			}
+
+			/* Desktop Shortcut Icons Grid */
+			.desktop-icons {
+			position: absolute;
+			top: 10px;
+			left: 10px;
+			bottom: 10px;
+			display: flex;
+			flex-direction: column;
+			flex-wrap: wrap;
+			align-content: flex-start;
+			gap: 12px 14px;
+			z-index: 10;
+			pointer-events: none;
+			}
+
+			.desk-icon {
+			width: 110px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			text-align: center;
+			cursor: pointer;
+			padding: 4px 2px;
+			border: 1px solid transparent;
+			pointer-events: auto;
+			}
+			.desk-icon:hover {
+			background: rgba(255, 0, 153, 0.28);
+			border: 1px dotted #ffdd00;
+			}
+			.desk-icon:active { transform: translate(1px, 1px); }
+			.desk-icon-glyph {
+			font-size: 30px;
+			line-height: 1.05;
+			filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.8));
+			margin-bottom: 3px;
+			}
+			.desk-icon span {
+			background: rgba(0, 0, 0, 0.82);
+			color: #ffffff;
+			border: 1px solid rgba(255, 221, 0, 0.45);
+			padding: 1px 4px;
+			font-size: 10px;
+			line-height: 1.25;
+			white-space: nowrap;
+			}
+			.desk-icon.hot span {
+			border-color: #ff0099;
+			color: #ffdd00;
+			font-weight: bold;
+			}
+
+			/* =========================================================================
+			AUTHENTIC WINDOWS 98 / 98.CSS DRAGGABLE WINDOWS
+			========================================================================= */
+			.win98-window {
+			position: absolute;
+			background: #c0c0c0;
+			border-top: 2px solid #ffffff;
+			border-left: 2px solid #ffffff;
+			border-right: 2px solid #000000;
+			border-bottom: 2px solid #000000;
+			box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf, 5px 5px 0 rgba(0, 0, 0, 0.65);
+			display: flex;
+			flex-direction: column;
+			max-width: calc(100vw - 16px);
+			max-height: calc(100vh - 115px);
+			min-width: 260px;
+			z-index: 20;
+			user-select: text;
+			}
+			.win98-window.closed, .win98-window.minimized { display: none !important; }
+
+			.title-bar {
+			background: linear-gradient(90deg, #808080, #a8a8a8);
+			color: #dcdcdc;
+			padding: 3px 5px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+			cursor: move;
+			user-select: none;
+			font-weight: bold;
+			font-size: 11.5px;
+			flex-shrink: 0;
+			}
+			.win98-window.active .title-bar {
+			background: linear-gradient(90deg, #000080, #1084d0);
+			color: #ffffff;
+			}
+			.win98-window.active.punjabi-chrome .title-bar {
+			background: linear-gradient(90deg, #8b004b, #ff0099, #ff8800);
+			color: #ffffcc;
+			text-shadow: 1px 1px #000;
+			}
+			.win98-window.active.mehndi-chrome .title-bar {
+			background: linear-gradient(90deg, #6b1108, #b87300, #8a0f2b);
+			color: #ffffcc;
+			}
+			.win98-window.active.green-chrome .title-bar {
+			background: linear-gradient(90deg, #005500, #00aa44);
+			color: #ffff00;
+			}
+
+			.title-bar-text {
+			display: flex;
+			align-items: center;
+			gap: 5px;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			}
+			.title-bar-controls {
+			display: flex;
+			gap: 3px;
+			flex-shrink: 0;
+			cursor: default;
+			}
+			.title-bar-controls button {
+			width: 22px;
+			height: 20px;
+			padding: 0;
+			background: #c0c0c0;
+			color: #000;
+			border-top: 2px solid #fff;
+			border-left: 2px solid #fff;
+			border-right: 2px solid #404040;
+			border-bottom: 2px solid #404040;
+			font-family: 'Tahoma', sans-serif;
+			font-size: 11px;
+			font-weight: bold;
+			line-height: 15px;
+			cursor: pointer;
+			touch-action: manipulation;
+			}
+			.title-bar-controls button[title="Close"]:hover {
+			background: #d32f2f;
+			color: #fff;
+			}
+			.title-bar-controls button:active {
+			border-top: 2px solid #404040;
+			border-left: 2px solid #404040;
+			border-right: 2px solid #fff;
+			border-bottom: 2px solid #fff;
+			}
+
+			.window-body {
+			padding: 8px;
+			overflow-y: auto;
+			overflow-x: hidden;
+			flex: 1;
+			color: #000;
+			}
+
+			/* Retro Win98 Controls */
+			.win-btn {
+			background: #c0c0c0;
+			color: #000;
+			border-top: 2px solid #fff;
+			border-left: 2px solid #fff;
+			border-right: 2px solid #404040;
+			border-bottom: 2px solid #404040;
+			box-shadow: inset -1px -1px 0 #808080;
+			padding: 3px 9px;
+			font-family: 'Tahoma', 'Verdana', sans-serif;
+			font-size: 11px;
+			font-weight: bold;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+			white-space: nowrap;
+			}
+			.win-btn:hover { background: #d6d6d6; }
+			.win-btn:active {
+			border-top: 2px solid #404040;
+			border-left: 2px solid #404040;
+			border-right: 2px solid #fff;
+			border-bottom: 2px solid #fff;
+			transform: translate(1px, 1px);
+			}
+			.win-btn-hot {
+			background: linear-gradient(180deg, #ffdd00, #ff6600);
+			color: #440000;
+			border-color: #ffffaa #772200 #772200 #ffffaa;
+			animation: pulseGlow 1.4s infinite;
+			}
+			.win-btn-green {
+			background: linear-gradient(180deg, #00aa33, #005511);
+			color: #ffff00;
+			border-color: #88ff88 #002200 #002200 #88ff88;
+			}
+			.win-btn-dhamaal {
+			background: linear-gradient(90deg, #ff0099, #ffdd00, #39ff14);
+			color: #000;
+			}
+
+			.retro-input, .retro-select {
+			background: #ffffff;
+			color: #000000;
+			border-top: 2px solid #808080;
+			border-left: 2px solid #808080;
+			border-right: 2px solid #ffffff;
+			border-bottom: 2px solid #ffffff;
+			padding: 3px 6px;
+			font-family: 'Verdana', sans-serif;
+			font-size: 11.5px;
+			}
+
+			/* 98.css Tabs */
+			menu.win-tablist {
+			display: flex;
+			list-style: none;
+			margin: 0 0 -2px 0;
+			padding: 0 0 0 3px;
+			gap: 2px;
+			position: relative;
+			z-index: 2;
+			}
+			menu.win-tablist li button {
+			background: #b8b8b8;
+			border-top: 2px solid #fff;
+			border-left: 2px solid #fff;
+			border-right: 2px solid #404040;
+			border-bottom: none;
+			border-radius: 3px 3px 0 0;
+			padding: 4px 10px;
+			font-family: 'Tahoma', sans-serif;
+			font-size: 11px;
+			font-weight: bold;
+			cursor: pointer;
+			color: #000;
+			}
+			menu.win-tablist li[aria-selected="true"] button {
+			background: #e6e2d8;
+			padding-bottom: 6px;
+			margin-top: -2px;
+			color: #6b1108;
+			}
+			.win-tabpanel {
+			border-top: 2px solid #fff;
+			border-left: 2px solid #fff;
+			border-right: 2px solid #404040;
+			border-bottom: 2px solid #404040;
+			padding: 10px;
+			background: #f5f1e6;
+			}
+
+			/* Notepad Window Styling */
+			.notepad-menubar {
+			background: #c0c0c0;
+			border-bottom: 1px solid #808080;
+			padding: 2px 6px;
+			font-size: 11px;
+			display: flex;
+			gap: 10px;
+			}
+			.notepad-paper {
+			background: #fffef6;
+			border: 2px inset #808080;
+			padding: 10px 12px;
+			font-family: 'Courier New', 'Lucida Console', monospace;
+			font-size: 12px;
+			line-height: 1.5;
+			color: #111;
+			}
+			}
+			.magic-tooltip .tooltip-bubble {
+			visibility: hidden;
+			opacity: 0;
+			position: absolute;
+			bottom: 125%;
+			left: 50%;
+			transform: translateX(-50%);
+			background: #ffffcc;
+			color: #000;
+			border: 2px solid #000;
+			box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+			padding: 4px 8px;
+			white-space: nowrap;
+			font-family: 'Tahoma', sans-serif;
+			font-size: 11px;
+			z-index: 50;
+			transition: opacity 0.15s;
+			}
+			.magic-tooltip:hover .tooltip-bubble {
+			visibility: visible;
+			opacity: 1;
+			}
+
+			}
+
+			/* Watercolor Wash for Art Crafts */
+			.watercolor-card {
+			background:
+			radial-gradient(circle at 12% 18%, rgba(255, 182, 193, 0.4), transparent 45%),
+			radial-gradient(circle at 88% 80%, rgba(173, 216, 230, 0.42), transparent 50%),
+			radial-gradient(circle at 50% 50%, rgba(255, 240, 180, 0.35), transparent 60%),
+			#fffdf7;
+			border: 2px ridge #d4a017;
+			padding: 10px;
+			margin-bottom: 8px;
+			}
+
+			/* High School Art Gallery Lightbox */
+			.hs-art-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 8px;
+			margin-top: 6px;
+			}
+			.hs-art-frame {
+			background: linear-gradient(145deg, #4a0a14, #7a1428);
+			border: 3px ridge #ffdd00;
+			box-shadow: 0 0 0 1px #6b1108, 2px 2px 0 rgba(0, 0, 0, 0.45);
+			padding: 4px;
+			cursor: pointer;
+			overflow: hidden;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: transform 0.14s ease, box-shadow 0.14s ease;
+			}
+			.hs-art-frame:hover {
+			transform: scale(1.03);
+			box-shadow: 0 0 10px #ffdd00, 0 0 14px #ff0099;
+			}
+			.hs-art-frame img {
+			width: 100%;
+			height: 122px;
+			object-fit: cover;
+			display: block;
+			border: 1px solid #fff8dc;
+			}
+			.hs-art-frame.wide {
+			grid-column: span 2;
+			}
+			.hs-art-frame.wide img {
+			height: 145px;
+			object-fit: contain;
+			background: #1a060c;
+			}
+
+			/* Studio Gallery Featured Cards */
+			.studio-art-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 10px;
+			margin-top: 6px;
+			}
+			.studio-art-card {
+			background: linear-gradient(155deg, #4a0a14, #7a1428);
+			border: 3px ridge #ffdd00;
+			box-shadow: 0 0 0 1px #6b1108, 3px 3px 0 rgba(0, 0, 0, 0.45);
+			padding: 5px;
+			cursor: pointer;
+			display: flex;
+			flex-direction: column;
+			transition: transform 0.14s ease, box-shadow 0.14s ease;
+			}
+			.studio-art-card:hover {
+			transform: scale(1.03);
+			box-shadow: 0 0 10px #ffdd00, 0 0 16px #ff0099;
+			}
+			.studio-art-card img {
+			width: 100%;
+			height: 155px;
+			object-fit: cover;
+			display: block;
+			border: 1px solid #fff8dc;
+			background: #1a060c;
+			}
+			.studio-art-caption {
+			margin-top: 5px;
+			padding: 3px 4px;
+			background: linear-gradient(90deg, #fff8dc, #ffef99);
+			border: 1px solid #8a4b00;
+			color: #4a0a14;
+			font-family: Georgia, serif;
+			font-size: 11px;
+			font-weight: bold;
+			text-align: center;
+			}
+			.studio-art-card.wide {
+			grid-column: span 2;
+			}
+			.studio-thumb-wrap {
+			position: relative;
+			overflow: hidden;
+			}
+			.studio-art-card.wide img {
+			height: 135px;
+			}
+			.studio-play-badge {
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			transform: translate(-50%, -50%);
+			background: rgba(74, 10, 20, 0.88);
+			color: #ffdd00;
+			border: 2px outset #ffdd00;
+			padding: 5px 12px;
+			font-family: "MS Sans Serif", Tahoma, sans-serif;
+			font-size: 11px;
+			font-weight: bold;
+			letter-spacing: 0.6px;
+			text-shadow: 1px 1px 0 #000;
+			box-shadow: 0 0 12px rgba(255, 221, 0, 0.65);
+			pointer-events: none;
+			transition: transform 0.14s ease, background 0.14s ease;
+			}
+			.studio-art-card:hover .studio-play-badge {
+			transform: translate(-50%, -50%) scale(1.08);
+			background: rgba(138, 15, 43, 0.96);
+			box-shadow: 0 0 14px #ffdd00, 0 0 20px #ff0099;
+			}
+
+			/* Collaborative Poetry Manuscript */
+			.poem-scroll {
+			margin-top: 6px;
+			max-height: 165px;
+			overflow-y: auto;
+			background: #faf3e0;
+			border: 2px inset #b87300;
+			border-left: 4px solid #b87300;
+			padding: 8px 10px;
+			font-family: Georgia, serif;
+			font-size: 12px;
+			line-height: 1.55;
+			}
+			.poem-line {
+			display: flex;
+			align-items: baseline;
+			gap: 7px;
+			padding: 4px 4px;
+			border-bottom: 1px dashed rgba(184, 115, 0, 0.35);
+			}
+			.poem-line:last-child { border-bottom: none; }
+			.poem-line.new-verse {
+			background: rgba(255, 221, 0, 0.28);
+			}
+			.poem-num {
+			font-family: 'Courier New', monospace;
+			font-size: 10px;
+			color: #8a4b00;
+			font-weight: bold;
+			flex-shrink: 0;
+			}
+			.poem-verse {
+			flex: 1;
+			font-style: italic;
+			color: #2b1a14;
+			word-break: break-word;
+			}
+			.poem-author {
+			font-size: 10px;
+			font-style: normal;
+			color: #6b1108;
+			font-weight: bold;
+			white-space: nowrap;
+			}
+			.poem-empty {
+			text-align: center;
+			color: #6b4e3d;
+			font-style: italic;
+			padding: 16px 8px;
+			font-size: 11.5px;
+			}
+
+			#artLightbox {
+			position: fixed;
+			inset: 0;
+			background: rgba(10, 0, 22, 0.86);
+			z-index: 2200;
+			display: none;
+			align-items: center;
+			justify-content: center;
+			padding: 16px;
+			}
+			#artLightbox.active { display: flex; }
+			.lightbox-win {
+			background: #c0c0c0;
+			border-top: 2px solid #fff;
+			border-left: 2px solid #fff;
+			border-right: 2px solid #000;
+			border-bottom: 2px solid #000;
+			box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.75);
+			max-width: 92vw;
+			max-height: 90vh;
+			display: flex;
+			flex-direction: column;
+			}
+
+			/* Windows 98 MS Paint (MSPaint.exe) */
+			.paint-menubar {
+			background: #c0c0c0;
+			border-bottom: 1px solid #808080;
+			padding: 2px 6px;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 5px;
+			font-size: 11px;
+			}
+			.paint-workspace {
+			display: flex;
+			gap: 4px;
+			background: #c0c0c0;
+			padding: 4px;
+			}
+			.paint-toolbox {
+			width: 62px;
+			flex-shrink: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+			align-items: center;
+			}
+			.paint-tool-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 26px);
+			gap: 2px;
+			}
+			.paint-tool-btn {
+			width: 26px;
+			height: 26px;
+			padding: 0;
+			background: #c0c0c0;
+			border-top: 2px solid #ffffff;
+			border-left: 2px solid #ffffff;
+			border-right: 2px solid #404040;
+			border-bottom: 2px solid #404040;
+			cursor: pointer;
+			font-size: 13px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			}
+			.paint-tool-btn.selected {
+			background: #e8e8e8;
+			border-top: 2px solid #404040;
+			border-left: 2px solid #404040;
+			border-right: 2px solid #ffffff;
+			border-bottom: 2px solid #ffffff;
+			box-shadow: inset 1px 1px 0 #808080;
+			}
+			.paint-size-box {
+			width: 54px;
+			background: #c0c0c0;
+			border: 2px inset #808080;
+			padding: 4px 2px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 4px;
+			}
+			.paint-size-dot {
+			width: 44px;
+			height: 14px;
+			background: transparent;
+			border: 1px solid transparent;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			}
+			.paint-size-dot.selected {
+			background: #000080;
+			}
+			.paint-size-dot.selected span {
+			background: #ffffff !important;
+			}
+			.paint-canvas-well {
+			flex: 1;
+			background: #808080;
+			border-top: 2px solid #404040;
+			border-left: 2px solid #404040;
+			border-right: 2px solid #ffffff;
+			border-bottom: 2px solid #ffffff;
+			padding: 6px;
+			overflow: auto;
+			display: flex;
+			align-items: flex-start;
+			justify-content: flex-start;
+			}
+			#msPaintCanvas {
+			background: #ffffff;
+			box-shadow: 2px 2px 0 #404040;
+			cursor: crosshair;
+			display: block;
+			touch-action: none;
+			}
+			.paint-palette-bar {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			padding: 4px 6px;
+			background: #c0c0c0;
+			border-top: 2px solid #ffffff;
+			}
+			.paint-active-colors {
+			position: relative;
+			width: 34px;
+			height: 32px;
+			border: 2px inset #808080;
+			background: #dfdfdf;
+			flex-shrink: 0;
+			}
+			.paint-color-bg {
+			position: absolute;
+			right: 3px;
+			bottom: 3px;
+			width: 15px;
+			height: 15px;
+			border: 1px solid #000;
+			background: #ffffff;
+			}
+			.paint-color-fg {
+			position: absolute;
+			left: 3px;
+			top: 3px;
+			width: 16px;
+			height: 16px;
+			border: 1px solid #000;
+			background: #000000;
+			z-index: 2;
+			}
+			.paint-swatches {
+			display: grid;
+			grid-template-columns: repeat(14, 16px);
+			gap: 2px;
+			}
+			.paint-swatch {
+			width: 16px;
+			height: 15px;
+			border-top: 1px solid #404040;
+			border-left: 1px solid #404040;
+			border-right: 1px solid #ffffff;
+			border-bottom: 1px solid #ffffff;
+			cursor: pointer;
+			padding: 0;
+			}
+			.paint-statusbar {
+			background: #c0c0c0;
+			border-top: 1px solid #808080;
+			padding: 2px 6px;
+			display: flex;
+			justify-content: space-between;
+			font-size: 10.5px;
+			color: #000;
+			}
+			.paint-status-cell {
+			border: 1px inset #808080;
+			padding: 1px 6px;
+			min-width: 82px;
+			}
+
+			/* Terminal.exe Styling */
+			.terminal-screen {
+			background: #050a05;
+			color: #39ff14;
+			border: 2px inset #666;
+			padding: 8px;
+			font-family: 'Courier New', monospace;
+			font-size: 12px;
+			height: 225px;
+			overflow-y: auto;
+			line-height: 1.4;
+			}
+
+			/* Winamp SFX */
+			.winamp-box {
+			background: #1c222b;
+			color: #39ff14;
+			border: 2px inset #5e6b7e;
+			padding: 7px;
+			font-family: 'Courier New', monospace;
+			}
+			.sfx-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 4px;
+			margin-top: 6px;
+			}
+			.sfx-pad {
+			background: linear-gradient(180deg, #ffdd00, #ff6600);
+			color: #000;
+			border: 2px outset #ffffaa;
+			padding: 5px 4px;
+			font-size: 10px;
+			font-weight: 900;
+			cursor: pointer;
+			text-align: center;
+			}
+			.sfx-pad.pink { background: linear-gradient(180deg, #ff66cc, #cc0066); color: #fff; }
+			.sfx-pad.teal { background: linear-gradient(180deg, #00f5d4, #007788); color: #000; }
+			.sfx-pad.green { background: linear-gradient(180deg, #39ff14, #008800); color: #000; }
+
+			/* Mehndi Studio */
+			.mehndi-stage {
+			background: radial-gradient(circle at 50% 45%, #5c1220 0%, #2b0410 75%, #150008 100%);
+			border: 2px inset #ffdd00;
+			padding: 8px;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			align-items: center;
+			justify-content: center;
+			}
+			.mehndi-swatch {
+			width: 22px;
+			height: 22px;
+			border: 2px outset #ffdd00;
+			border-radius: 50%;
+			cursor: pointer;
+			}
+
+			/* Chat Window */
+			.chat-box {
+			background: #fff;
+			border: 2px inset #808080;
+			height: 175px;
+			overflow-y: auto;
+			padding: 6px;
+			font-size: 11.5px;
+			line-height: 1.4;
+			}
+
+			/* Nokia 3333 */
+			.nokia-body {
+			width: 158px;
+			background: linear-gradient(145deg, #2d3c5e, #1a243b);
+			border: 3px outset #6d81ad;
+			border-radius: 22px 22px 30px 30px;
+			padding: 10px 10px 14px;
+			}
+			.nokia-lcd {
+			background: #9bbc0f;
+			color: #0f380f;
+			border: 2px inset #4a5a7a;
+			padding: 5px;
+			font-family: 'Courier New', monospace;
+			font-size: 10.5px;
+			font-weight: bold;
+			min-height: 52px;
+			margin: 5px 0 7px;
+			}
+			.nokia-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+			.nokia-key {
+			background: linear-gradient(180deg, #dde4f0, #9aa6ba);
+			color: #000033;
+			border: 2px outset #fff;
+			border-radius: 5px;
+			padding: 3px 0;
+			font-size: 10px;
+			font-weight: bold;
+			cursor: pointer;
+			}
+
+			/* =========================================================================
+			WINDOWS 98 TASKBAR START MENU
+			========================================================================= */
+			#taskbar {
+			height: 36px;
+			background: #c0c0c0;
+			border-top: 2px solid #ffffff;
+			display: flex;
+			align-items: center;
+			padding: 2px 5px;
+			gap: 5px;
+			z-index: 1600;
+			flex-shrink: 0;
+			position: relative;
+			}
+
+			.start-btn {
+			background: #c0c0c0;
+			border-top: 2px solid #fff;
+			border-left: 2px solid #fff;
+			border-right: 2px solid #000;
+			border-bottom: 2px solid #000;
+			padding: 3px 9px;
+			font-weight: 900;
+			font-size: 12px;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: 5px;
+			flex-shrink: 0;
+			}
+			.start-btn.open, .start-btn:active {
+			border-top: 2px solid #000;
+			border-left: 2px solid #000;
+			border-right: 2px solid #fff;
+			border-bottom: 2px solid #fff;
+			background: #b0b0b0;
+			}
+
+			.taskbar-windows {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			flex: 1;
+			overflow-x: auto;
+			min-width: 0;
+			}
+			.taskbar-tab {
+			background: #c0c0c0;
+			border-top: 2px solid #fff;
+			border-left: 2px solid #fff;
+			border-right: 2px solid #404040;
+			border-bottom: 2px solid #404040;
+			padding: 3px 8px;
+			font-size: 11px;
+			font-weight: bold;
+			cursor: pointer;
+			max-width: 145px;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			flex-shrink: 0;
+			}
+			.taskbar-tab.active-tab {
+			background: #e2e2e2;
+			border-top: 2px solid #404040;
+			border-left: 2px solid #404040;
+			border-right: 2px solid #fff;
+			border-bottom: 2px solid #fff;
+			}
+
+			.system-tray {
+			border-top: 2px solid #808080;
+			border-left: 2px solid #808080;
+			border-right: 2px solid #fff;
+			border-bottom: 2px solid #fff;
+			padding: 2px 7px;
+			display: flex;
+			align-items: center;
+			gap: 7px;
+			font-size: 11px;
+			flex-shrink: 0;
+			background: #c0c0c0;
+			}
+			.tray-icon {
+			cursor: pointer;
+			font-size: 13px;
+			user-select: none;
+			}
+			.tray-icon:hover { transform: scale(1.2); }
+
+			/* Start Menu Popup */
+			#startMenu {
+			position: fixed;
+			bottom: 36px;
+			left: 2px;
+			width: 265px;
+			background: #c0c0c0;
+			border-top: 2px solid #fff;
+			border-left: 2px solid #fff;
+			border-right: 2px solid #000;
+			border-bottom: 2px solid #000;
+			box-shadow: 4px -4px 0 rgba(0, 0, 0, 0.55);
+			display: none;
+			z-index: 1700;
+			}
+			#startMenu.open { display: flex; }
+			.start-sidebar {
+			width: 28px;
+			background: linear-gradient(180deg, #ff0099, #000080, #006633);
+			color: #ffdd00;
+			writing-mode: vertical-rl;
+			transform: rotate(180deg);
+			font-family: 'Impact', sans-serif;
+			font-size: 15px;
+			letter-spacing: 2px;
+			padding: 10px 4px;
+			text-align: left;
+			}
+			.start-items {
+			flex: 1;
+			padding: 4px;
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+			}
+			.start-item {
+			background: transparent;
+			border: none;
+			text-align: left;
+			padding: 5px 7px;
+			font-family: 'Tahoma', sans-serif;
+			font-size: 11.5px;
+			font-weight: bold;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			gap: 7px;
+			color: #000;
+			}
+			.start-item:hover {
+			background: #000080;
+			color: #ffdd00;
+			}
+			.start-divider {
+			border-top: 1px solid #808080;
+			border-bottom: 1px solid #fff;
+			margin: 3px 0;
+			}
+
+			/* Floating Chacha Mor Royal Peacock Guide Animated Companion */
+			@keyframes morStrut {
+			0%, 100% { transform: translateY(0px) rotate(0deg); }
+			25% { transform: translateY(-3px) rotate(-2deg); }
+			50% { transform: translateY(0px) rotate(1.5deg); }
+			75% { transform: translateY(-2px) rotate(-1deg); }
+			}
+			@keyframes morFeatherCycle {
+			0%, 14% { transform: scaleX(0.24) scaleY(0.58); opacity: 0.82; }
+			32%, 68% { transform: scaleX(1.06) scaleY(1.04); opacity: 1; }
+			86%, 100% { transform: scaleX(0.24) scaleY(0.58); opacity: 0.82; }
+			}
+			@keyframes morHeadBob {
+			0%, 100% { transform: rotate(0deg) translateY(0px); }
+			35% { transform: rotate(-6deg) translateY(-1px); }
+			70% { transform: rotate(5deg) translateY(1px); }
+			}
+
+			.mor-buddy {
+			position: fixed;
+			right: 10px;
+			bottom: 42px;
+			z-index: 1550;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
+			pointer-events: none;
+			}
+			.mor-bubble {
+			background: #ffffd6;
+			color: #000;
+			border: 2px solid #000;
+			border-radius: 10px;
+			padding: 6px 8px;
+			width: 245px;
+			max-width: 82vw;
+			font-family: 'Comic Sans MS', 'Verdana', sans-serif;
+			font-size: 10.5px;
+			box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.7);
+			margin-bottom: 3px;
+			pointer-events: auto;
+			}
+			.mor-bubble.collapsed #morBody { display: none; }
+			.mor-bubble-head {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			border-bottom: 1px dashed #b87300;
+			padding-bottom: 3px;
+			margin-bottom: 4px;
+			font-weight: bold;
+			color: #6b1108;
+			}
+			.mor-mini-btn {
+			background: #c0c0c0;
+			color: #000;
+			border: 1px outset #fff;
+			padding: 1px 5px;
+			font-family: 'Tahoma', sans-serif;
+			font-size: 10px;
+			font-weight: bold;
+			cursor: pointer;
+			}
+			.mor-mini-btn:active { border-style: inset; }
+			.mor-nav-grid {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 3px;
+			margin-top: 5px;
+			padding-top: 5px;
+			border-top: 1px dotted #b87300;
+			}
+			.mor-nav-chip {
+			background: linear-gradient(180deg, #fff5cc, #ffdd88);
+			color: #4a0a14;
+			border: 1px outset #ffaa00;
+			padding: 2px 2px;
+			font-family: 'Tahoma', sans-serif;
+			font-size: 9.5px;
+			font-weight: bold;
+			cursor: pointer;
+			text-align: center;
+			white-space: nowrap;
+			}
+			.mor-nav-chip:hover {
+			background: #ff0099;
+			color: #ffffff;
+			}
+
+			.mor-avatar {
+			cursor: pointer;
+			filter: drop-shadow(3px 4px 3px rgba(0, 0, 0, 0.8));
+			pointer-events: auto;
+			animation: morStrut 3.4s ease-in-out infinite;
+			}
+			.mor-avatar:hover { filter: drop-shadow(0 0 8px #ffdd00); }
+			.mor-avatar #peacockTail {
+			transform-origin: 65px 86px;
+			transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+			}
+			.mor-avatar.feathers-auto #peacockTail {
+			animation: morFeatherCycle 6.8s ease-in-out infinite;
+			}
+			.mor-avatar.feathers-open #peacockTail {
+			animation: none;
+			transform: scaleX(1.08) scaleY(1.05);
+			}
+			.mor-avatar.feathers-closed #peacockTail {
+			animation: none;
+			transform: scaleX(0.22) scaleY(0.55);
+			}
+			.mor-avatar #peacockHead {
+			transform-origin: 65px 68px;
+			animation: morHeadBob 3.8s ease-in-out infinite;
+			}
+
+			/* WAPDA Load-Shedding */
+			#wapdaOverlay {
+			position: fixed; inset: 0;
+			background: radial-gradient(circle at 50% 45%, rgba(255, 160, 40, 0.12) 0%, rgba(0, 10, 0, 0.88) 65%, rgba(0, 0, 0, 0.96) 100%);
+			z-index: 1800; pointer-events: none; display: none;
+			}
+			#wapdaOverlay.active { display: block; }
+			.wapda-banner {
+			position: fixed; top: 58px; left: 50%; transform: translateX(-50%);
+			background: #001a00; color: #39ff14; border: 3px double #39ff14;
+			padding: 8px 14px; font-family: 'Courier New', monospace; font-size: 12px; font-weight: bold;
+			z-index: 1850; display: none; text-align: center; box-shadow: 0 0 18px #39ff14;
+			}
+			.wapda-banner.active { display: block; }
+
+			/* Fullscreen Sparkle Canvas */
+			#fxCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 1950; }
+
+			/* Truck lights blinking mobile touch pad */
+			.truck-light-on { animation: blinkFast 0.45s steps(1) infinite; }
+			.truck-light-alt { animation: blinkFast 0.45s steps(1) infinite 0.22s; }
+			.truck-touch-pad {
+			display: none;
+			justify-content: center;
+			gap: 8px;
+			margin-top: 6px;
+			}
+			.truck-touch-pad button {
+			min-width: 44px;
+			padding: 6px 10px;
+			font-size: 14px;
+			touch-action: manipulation;
+			}
+			#msPaintCanvas { touch-action: none; }
+
+			/* Responsive narrow screens (phones n tablets) */
+			@media (max-width: 780px) {
+			.desktop-watermark { position: relative; top: auto; right: auto; left: auto; margin: 6px; max-width: none; }
+			.desktop-icons {
+			position: relative;
+			flex-direction: row;
+			flex-wrap: wrap;
+			padding: 6px;
+			height: auto;
+			gap: 6px;
+			}
+			.desk-icon { width: 110px; }
+			#desktopViewport { overflow-y: auto; }
+			.win98-window {
+			position: relative !important;
+			top: auto !important;
+			left: auto !important;
+			width: 96% !important;
+			max-width: 96vw !important;
+			margin: 8px auto;
+			max-height: none;
+			}
+			.title-bar-controls button { width: 30px; height: 26px; font-size: 13px; line-height: 20px; }
+			.paint-canvas-well { overflow-x: auto; max-width: 100%; }
+			#msPaintCanvas { max-width: 100%; height: auto; }
+			.paint-swatches, .paint-statusbar { flex-wrap: wrap; gap: 4px; }
+			.truck-touch-pad { display: flex; }
+			.mor-buddy { right: 6px; bottom: 40px; transform: scale(0.82); transform-origin: bottom right; }
+			.mor-bubble { max-width: 190px; font-size: 10px; }
+			}
+		
