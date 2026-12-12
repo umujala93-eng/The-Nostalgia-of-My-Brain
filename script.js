@@ -265,8 +265,8 @@
 								}
 
 								// ----------------------- CREATIVE WORKS TABS-----------------------
-								const HS_ART_IMAGES = ["images/high-school-art-1.webp", "images/high-school-art-2.webp", "images/high-school-art-3.webp", "images/high-school-art-4.webp", "images/high-school-art-5.webp"];
-								const STUDIO_ART_PIECES = [{"title": "Pattern Anxiety", "src": "images/studio-pattern-anxiety.webp"}, {"title": "Too Many Hands", "src": "images/studio-too-many-hands.webp"}];
+								const HS_ART_IMAGES = ["high-school-art-1.webp", "high-school-art-2.webp", "high-school-art-3.webp", "high-school-art-4.webp", "high-school-art-5.webp"];
+								const STUDIO_ART_PIECES = [{"title": "Pattern Anxiety", "src": "studio-pattern-anxiety.webp"}, {"title": "Too Many Hands", "src": "studio-too-many-hands.webp"}];
 								let currentLightboxIdx = 0;
 								let currentLightboxGallery = 'hs';
 
@@ -296,7 +296,7 @@
 								if (tabBtn) openCreativeTab(tabBtn, 'tabYourStudioGallery');
 								}
 
-								STUDIO_ART_PIECES.push({"type": "video", "title": "Depressed", "src": "media/depressed.mp4", "poster": "images/depressed-poster.webp"});
+								STUDIO_ART_PIECES.push({"type": "video", "title": "Depressed", "src": "depressed.mp4", "poster": "depressed-poster.webp"});
 
 								function renderStudioGallery() {
 								const grid = document.getElementById('studioArtGrid');
