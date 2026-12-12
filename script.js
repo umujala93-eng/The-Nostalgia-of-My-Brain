@@ -82,7 +82,7 @@
 				// 8. Re-render Guestbook and update open popup OK buttons
 				if (typeof renderGuestbook === 'function') renderGuestbook();
 				document.querySelectorAll('.popup-ok-btn').forEach(b => {
-				b.textContent = tr('OK (Chak De!)', 'OK (Awesome!)');
+				b.textContent = tr('OKAY 🤗', 'OKAY 🤖');
 				});
 				}
 
@@ -90,8 +90,8 @@
 				openPopup(
 				'❤️ Thank You For Visiting!',
 				tr(
-				'<b>Shukriya &amp; Thank you for visiting Ujala\'s Interactive Art Space!</b><br><br>Play around,and leave your mark. &lt;3',
-						'<b>Thank you for visiting Ujala\'s Interactive Art Space!</b><br><br>Play around,and leave your mark. &lt;3'
+				'<b>Shukriya &amp; Thank you for visiting this Interactive Art Space!</b><br><br>Play around,and leave your mark.✒️ Hope to see you soon!🫣 &lt;3',
+						'<b>Thank you for visiting this Interactive Art Space!</b><br><br>Play around,and leave your mark.✒️ Hope to see you soon!🫣 &lt;3'
 								)
 								);
 								}
